@@ -15,7 +15,7 @@ Desarrollado y mantenido con las capacidades de IA de [OpenCode AI](https://open
 
 **Demo en vivo:** [Atenciones de salud 2026](https://salud2026.vercel.app/)
 
-[![Demo en Vivo](https://img.shields.io/badge/🚀_Demo_en_Vivo-Vercel-black?style=for-the-badge&logo=vercel)]([(https://salud2026.vercel.app/)])
+[![Demo en Vivo](https://img.shields.io/badge/🚀_Demo_en_Vivo-salud2026-black?style=for-the-badge&logo=vercel)]([(https://salud2026.vercel.app/)])
 
 ---
 
