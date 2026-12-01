@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atenciones de salud 2026 — Panel de datos</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #e2e6ec;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f172a;
+
+      --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, serif;
+      --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, .04), 0 18px 40px -32px rgba(15, 23, 42, .45);
+      --shadow-bar: 0 10px 30px -22px rgba(15, 23, 42, .5);
+
+      --tint: rgba(15, 23, 42, .06);
+      --tint: color-mix(in srgb, var(--accent) 7%, transparent);
+      --tint-strong: rgba(15, 23, 42, .12);
+      --tint-strong: color-mix(in srgb, var(--accent) 14%, transparent);
+      --focus: rgba(15, 23, 42, .45);
+      --focus: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      padding: clamp(20px, 4vw, 52px) clamp(16px, 3.5vw, 40px) 72px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .2s ease, color .2s ease;
+    }
+
+    ::selection { background: var(--tint-strong); }
+
+    .wrap { max-width: 1200px; margin: 0 auto; }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 24px 40px;
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-group { display: grid; gap: 12px; min-width: 0; }
+
+    .title-group h1 {
+      margin: 0;
+      max-width: 22ch;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 1.3rem + 2.6vw, 3.05rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -.018em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      margin: 0;
+      max-width: 54ch;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      text-wrap: pretty;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+      justify-self: end;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-bar);
+    }
+
+    .control-label {
+      padding: 0 9px 0 11px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 500;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 2px;
+      margin-bottom: 18px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-bar);
+    }
+
+    .filters[hidden] { display: none; }
+
+    .filter-badge {
+      margin-left: auto;
+      padding: 0 6px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .select-wrap { position: relative; display: inline-flex; }
+
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 13px;
+      width: 6px;
+      height: 6px;
+      margin-top: -5px;
+      border-right: 1.5px solid var(--muted);
+      border-bottom: 1.5px solid var(--muted);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      height: 36px;
+      padding: 0 34px 0 10px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: .84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color .15s ease;
+    }
+
+    option { background: var(--surface); color: var(--text); }
+
+    select:hover { background-color: var(--tint); }
+
+    .ctrl-btn {
+      height: 36px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: .84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+
+    button.ctrl-btn:hover { background: var(--tint); }
+
+    button.ctrl-btn.active {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .controls .rule {
+      width: 1px;
+      height: 20px;
+      margin: 0 3px;
+      background: var(--border);
+    }
+
+    :where(select, button, a):focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .slide-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 16px;
+      z-index: 30;
+      margin: 0 0 20px;
+      padding: 8px 8px 8px 18px;
+      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-bar);
+      backdrop-filter: blur(14px);
+    }
+
+    body.slide-mode .slide-bar { display: flex; }
+    body.slide-mode .section-block { display: none; }
+    body.slide-mode .section-block.active-slide { display: block; }
+
+    #slide-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+
+    .slide-nav { display: flex; align-items: center; gap: 6px; }
+
+    .slide-nav .ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .slide-nav .ctrl-btn:hover { background: var(--tint); }
+
+    .slide-counter {
+      padding: 0 10px;
+      color: var(--muted);
+      font-size: .8rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 0 0 28px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi {
+      padding: 22px 24px 24px;
+      border-left: 1px solid var(--border);
+    }
+
+    .kpi:first-child { border-left: 0; }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 500;
+    }
+
+    .kpi-value {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -.015em;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      grid-column: span 6;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px 22px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card:only-child,
+    .card:nth-child(odd):last-child { grid-column: span 12; }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -.012em;
+    }
+
+    canvas.chart-canvas {
+      display: block;
+      width: 100%;
+      height: 296px;
+      cursor: crosshair;
+    }
+
+    .tooltip {
+      position: fixed;
+      z-index: 60;
+      max-width: 320px;
+      padding: 8px 11px;
+      background: var(--text);
+      color: var(--bg);
+      border-radius: 8px;
+      box-shadow: 0 16px 32px -16px rgba(2, 6, 23, .55);
+      font-size: .8rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .12s ease;
+    }
+
+    .schema-box {
+      padding: 24px;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .schema-box h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .86rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: var(--tint); }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--tint-strong);
+      color: var(--accent);
+      font-size: .74rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+      }
+      .title-group h1 { max-width: none; }
+      .controls { justify-self: stretch; }
+    }
+
+    @media (max-width: 860px) {
+      .card,
+      .card:only-child,
+      .card:nth-child(odd):last-child { grid-column: span 12; }
+      canvas.chart-canvas { height: 260px; }
+    }
+
+    @media (max-width: 720px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi { border-left: 1px solid var(--border); }
+      .kpi:nth-child(odd) { border-left: 0; }
+      .kpi:nth-child(n+3) { border-top: 1px solid var(--border); }
+
+      .control-label { display: none; }
+      .controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 4px;
+        padding: 6px;
+      }
+      .select-wrap { grid-column: 1 / -1; width: 100%; }
+      select { width: 100%; padding-right: 30px; }
+      .controls .rule { display: none; }
+      .ctrl-btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: .001ms !important;
+        animation-duration: .001ms !important;
+      }
+    }
+
+    @media print {
+      @page { margin: 12mm; }
+
+      body { padding: 0; background: #fff; color: #000; }
+      .controls, .slide-bar, .tooltip { display: none !important; }
+      body.slide-mode .section-block { display: block !important; }
+
+      .masthead {
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-color: #d9d9d9;
+      }
+      .title-group h1 { font-size: 26pt; }
+      .dek { color: #555; font-size: 10pt; }
+
+      .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-color: #d9d9d9;
+        box-shadow: none;
+      }
+      .kpi { border-color: #d9d9d9; }
+      .kpi:nth-child(odd) { border-left: 0; }
+      .kpi:nth-child(n+3) { border-top: 1px solid #d9d9d9; }
+      .kpi-value { font-size: 20pt; }
+
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .card,
+      .card:only-child,
+      .card:nth-child(odd):last-child {
+        grid-column: span 1 !important;
+        border-color: #d9d9d9;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .card:only-child,
+      .card:nth-child(odd):last-child { grid-column: span 2 !important; }
+      canvas.chart-canvas { height: 225px; }
+
+      .schema-box {
+        overflow: visible;
+        border-color: #d9d9d9;
+        box-shadow: none;
+      }
+      table { font-size: 8.5pt; }
+      thead { display: table-header-group; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="title-group">
+        <h1>Atenciones de salud 2026</h1>
+        <p class="dek">Ene–nov 2026: 606 atenciones, 69,6% atendidas, 21,6% inasistencia y 8,7% canceladas. Espera mediana de 7 días (p95: 37) y copago acumulado de $4,81M, con 10 copagos nulos y 6 filas duplicadas.</p>
+      </div>
+      <div class="controls" role="group" aria-label="Controles del panel">
+        <label class="control-label" for="theme-select">Tema</label>
+        <span class="select-wrap">
+          <select id="theme-select" aria-label="Tema visual">
+            <option value="swiss-light">Swiss Light</option>
+            <option value="obsidian-bi">Obsidian BI</option>
+            <option value="ft-editorial">FT Editorial</option>
+          </select>
+        </span>
+        <span class="rule" aria-hidden="true"></span>
+        <button type="button" class="ctrl-btn" id="mode-toggle">Modo presentación</button>
+        <button type="button" class="ctrl-btn" id="print-btn">Imprimir / PDF</button>
+      </div>
+    </header>
+
+    <div class="slide-bar" id="slide-bar">
+      <strong id="slide-title">Sección</strong>
+      <div class="slide-nav">
+        <button type="button" class="ctrl-btn" id="prev-slide">← Anterior</button>
+        <span class="slide-counter" id="slide-counter">1 / 3</span>
+        <button type="button" class="ctrl-btn" id="next-slide">Siguiente →</button>
+      </div>
+    </div>
+
+    <section class="filters" id="filters" hidden aria-label="Filtros de datos"></section>
+
+    <section class="section-block active-slide" data-slide-title="1. Resumen y KPIs">
+      <section class="kpis" id="kpis"></section>
+    </section>
+
+    <section class="section-block" data-slide-title="2. Gráficos analíticos">
+      <section class="grid" id="charts"></section>
+    </section>
+
+    <section class="section-block" data-slide-title="3. Perfil de columnas">
+      <section class="schema-box">
+        <h2>Perfil de columnas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Columna</th>
+              <th>Tipo</th>
+              <th>Nulos %</th>
+              <th>Únicos</th>
+              <th>Resumen estadístico</th>
+            </tr>
+          </thead>
+          <tbody id="schema-body"></tbody>
+        </table>
+      </section>
+    </section>
+  </div>
+  <div class="tooltip" id="tooltip"></div>
+
+  <script id="profile-data" type="application/json">{"meta": {"filename": "salud_2026.csv", "row_count": 606, "col_count": 10, "duplicate_rows": 6, "delimiter": ","}, "kpis": [{"label": "Filas analizadas", "value": "606"}, {"label": "Columnas", "value": "10"}, {"label": "Completitud global", "value": "99.8%"}, {"label": "Duplicados / Outliers", "value": "6 / 52"}], "columns": [{"name": "id_atencion", "null_count": 0, "null_pct": 0.0, "unique_count": 600, "inferred_type": "text"}, {"name": "fecha_atencion", "null_count": 0, "null_pct": 0.0, "unique_count": 278, "inferred_type": "datetime", "granularity": "month", "min": "2026-01-01", "max": "2026-11-30"}, {"name": "mes", "null_count": 0, "null_pct": 0.0, "unique_count": 11, "inferred_type": "categorical", "top_values": [{"value": "Mayo", "count": 69, "pct": 11.39}, {"value": "Octubre", "count": 68, "pct": 11.22}, {"value": "Marzo", "count": 65, "pct": 10.73}, {"value": "Junio", "count": 59, "pct": 9.74}, {"value": "Septiembre", "count": 56, "pct": 9.24}, {"value": "Agosto", "count": 55, "pct": 9.08}, {"value": "Noviembre", "count": 52, "pct": 8.58}, {"value": "Julio", "count": 51, "pct": 8.42}, {"value": "Enero", "count": 46, "pct": 7.59}, {"value": "Abril", "count": 45, "pct": 7.43}]}, {"name": "genero", "null_count": 0, "null_pct": 0.0, "unique_count": 3, "inferred_type": "categorical", "top_values": [{"value": "Femenino", "count": 333, "pct": 54.95}, {"value": "Masculino", "count": 256, "pct": 42.24}, {"value": "No binario", "count": 17, "pct": 2.81}]}, {"name": "sede", "null_count": 0, "null_pct": 0.0, "unique_count": 5, "inferred_type": "categorical", "top_values": [{"value": "Clínica Central", "count": 170, "pct": 28.05}, {"value": "Sede Norte", "count": 162, "pct": 26.73}, {"value": "Sede Sur", "count": 123, "pct": 20.3}, {"value": "Unidad Occidente", "count": 90, "pct": 14.85}, {"value": "Centro Especializado Oriente", "count": 61, "pct": 10.07}]}, {"name": "especialidad", "null_count": 0, "null_pct": 0.0, "unique_count": 6, "inferred_type": "categorical", "top_values": [{"value": "Medicina General", "count": 198, "pct": 32.67}, {"value": "Pediatría", "count": 109, "pct": 17.99}, {"value": "Cardiología", "count": 104, "pct": 17.16}, {"value": "Ortopedia", "count": 81, "pct": 13.37}, {"value": "Ginecología", "count": 72, "pct": 11.88}, {"value": "Dermatología", "count": 42, "pct": 6.93}]}, {"name": "edad", "null_count": 0, "null_pct": 0.0, "unique_count": 84, "inferred_type": "numeric", "min": 1.0, "max": 95.0, "mean": 39.9455, "median": 40.0, "p95": 69.0, "outliers_iqr": 6}, {"name": "dias_espera", "null_count": 0, "null_pct": 0.0, "unique_count": 50, "inferred_type": "numeric", "min": 0.0, "max": 64.0, "mean": 10.6535, "median": 7.0, "p95": 37.0, "outliers_iqr": 46}, {"name": "copago_cop", "null_count": 10, "null_pct": 1.65, "unique_count": 6, "inferred_type": "numeric", "min": 0.0, "max": 18500.0, "mean": 8063.7584, "median": 4500.0, "p95": 18500.0, "outliers_iqr": 0}, {"name": "estado_cita", "null_count": 0, "null_pct": 0.0, "unique_count": 3, "inferred_type": "categorical", "top_values": [{"value": "Atendida", "count": 422, "pct": 69.64}, {"value": "No asistió", "count": 131, "pct": 21.62}, {"value": "Cancelada", "count": 53, "pct": 8.75}]}], "charts": [{"id": "time_series", "type": "line", "title": "copago_cop por mes (fecha_atencion)", "labels": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "values": [397500.0, 441000.0, 431000.0, 407500.0, 475000.0, 365000.0, 462500.0, 473500.0, 456500.0, 543500.0, 353000.0], "metric": "copago_cop", "source": {"kind": "timeseries", "column": "fecha_atencion", "granularity": "month", "metric": "copago_cop"}}, {"id": "top_categories", "type": "horizontal_bar", "title": "Top mes (10 de 11)", "labels": ["Octubre", "Mayo", "Agosto", "Julio", "Septiembre", "Febrero", "Marzo", "Abril", "Enero", "Junio"], "values": [543500.0, 475000.0, 473500.0, 462500.0, 456500.0, 441000.0, 431000.0, 407500.0, 397500.0, 365000.0], "metric": "copago_cop", "source": {"kind": "category", "column": "mes", "metric": "copago_cop", "limit": 10}}, {"id": "distribution", "type": "bar", "title": "Distribución de edad (P1–P99)", "labels": ["1.0–6.7", "6.7–12.3", "12.3–18.0", "18.0–23.6", "23.6–29.3", "29.3–35.0", "35.0–40.6", "40.6–46.3", "46.3–51.9", "51.9–57.6", "57.6–63.3", "63.3–68.9", "68.9–74.6", "74.6–80.2", "80.2–85.9"], "values": [28, 11, 28, 49, 66, 58, 68, 70, 62, 58, 46, 29, 13, 8, 5], "metric": "frecuencia", "source": {"kind": "histogram", "column": "edad", "lo": 1.0, "hi": 85.9, "bins": 15}}, {"id": "composition", "type": "doughnut", "title": "Composición por sede", "labels": ["Clínica Central", "Sede Norte", "Sede Sur", "Unidad Occidente", "Centro Especializado Oriente"], "values": [170, 162, 123, 90, 61], "metric": "registros", "source": {"kind": "composition", "column": "sede", "limit": 7}}, {"id": "scatter", "type": "scatter", "title": "dias_espera vs edad", "x_label": "edad", "y_label": "dias_espera", "points": [{"x": 48.0, "y": 12.0}, {"x": 40.0, "y": 15.0}, {"x": 51.0, "y": 5.0}, {"x": 52.0, "y": 10.0}, {"x": 29.0, "y": 12.0}, {"x": 45.0, "y": 14.0}, {"x": 13.0, "y": 19.0}, {"x": 67.0, "y": 14.0}, {"x": 20.0, "y": 2.0}, {"x": 33.0, "y": 13.0}, {"x": 58.0, "y": 14.0}, {"x": 41.0, "y": 5.0}, {"x": 16.0, "y": 6.0}, {"x": 23.0, "y": 7.0}, {"x": 6.0, "y": 2.0}, {"x": 47.0, "y": 25.0}, {"x": 38.0, "y": 10.0}, {"x": 53.0, "y": 12.0}, {"x": 50.0, "y": 1.0}, {"x": 29.0, "y": 5.0}, {"x": 1.0, "y": 1.0}, {"x": 68.0, "y": 5.0}, {"x": 46.0, "y": 6.0}, {"x": 41.0, "y": 7.0}, {"x": 62.0, "y": 1.0}, {"x": 24.0, "y": 18.0}, {"x": 30.0, "y": 5.0}, {"x": 11.0, "y": 3.0}, {"x": 40.0, "y": 9.0}, {"x": 32.0, "y": 11.0}, {"x": 36.0, "y": 7.0}, {"x": 53.0, "y": 9.0}, {"x": 18.0, "y": 23.0}, {"x": 4.0, "y": 10.0}, {"x": 63.0, "y": 36.0}, {"x": 28.0, "y": 1.0}, {"x": 28.0, "y": 6.0}, {"x": 63.0, "y": 6.0}, {"x": 84.0, "y": 16.0}, {"x": 52.0, "y": 6.0}, {"x": 59.0, "y": 28.0}, {"x": 53.0, "y": 1.0}, {"x": 40.0, "y": 7.0}, {"x": 53.0, "y": 17.0}, {"x": 65.0, "y": 2.0}, {"x": 59.0, "y": 5.0}, {"x": 39.0, "y": 10.0}, {"x": 41.0, "y": 0.0}, {"x": 41.0, "y": 0.0}, {"x": 22.0, "y": 2.0}, {"x": 11.0, "y": 11.0}, {"x": 29.0, "y": 2.0}, {"x": 36.0, "y": 5.0}, {"x": 66.0, "y": 8.0}, {"x": 46.0, "y": 6.0}, {"x": 13.0, "y": 43.0}, {"x": 28.0, "y": 25.0}, {"x": 33.0, "y": 2.0}, {"x": 64.0, "y": 7.0}, {"x": 46.0, "y": 1.0}, {"x": 48.0, "y": 0.0}, {"x": 20.0, "y": 9.0}, {"x": 45.0, "y": 0.0}, {"x": 41.0, "y": 17.0}, {"x": 78.0, "y": 64.0}, {"x": 48.0, "y": 15.0}, {"x": 47.0, "y": 6.0}, {"x": 43.0, "y": 15.0}, {"x": 31.0, "y": 10.0}, {"x": 1.0, "y": 6.0}, {"x": 56.0, "y": 12.0}, {"x": 46.0, "y": 12.0}, {"x": 73.0, "y": 7.0}, {"x": 30.0, "y": 3.0}, {"x": 66.0, "y": 7.0}, {"x": 16.0, "y": 12.0}, {"x": 21.0, "y": 11.0}, {"x": 14.0, "y": 0.0}, {"x": 33.0, "y": 10.0}, {"x": 28.0, "y": 2.0}, {"x": 30.0, "y": 5.0}, {"x": 10.0, "y": 4.0}, {"x": 25.0, "y": 10.0}, {"x": 38.0, "y": 0.0}, {"x": 59.0, "y": 2.0}, {"x": 41.0, "y": 15.0}, {"x": 32.0, "y": 7.0}, {"x": 69.0, "y": 2.0}, {"x": 26.0, "y": 18.0}, {"x": 33.0, "y": 2.0}, {"x": 4.0, "y": 1.0}, {"x": 21.0, "y": 13.0}, {"x": 30.0, "y": 6.0}, {"x": 6.0, "y": 5.0}, {"x": 48.0, "y": 60.0}, {"x": 51.0, "y": 5.0}, {"x": 30.0, "y": 8.0}, {"x": 41.0, "y": 12.0}, {"x": 39.0, "y": 3.0}, {"x": 26.0, "y": 5.0}, {"x": 62.0, "y": 4.0}, {"x": 7.0, "y": 2.0}, {"x": 48.0, "y": 23.0}, {"x": 41.0, "y": 13.0}, {"x": 49.0, "y": 9.0}, {"x": 32.0, "y": 3.0}, {"x": 44.0, "y": 4.0}, {"x": 27.0, "y": 14.0}, {"x": 16.0, "y": 3.0}, {"x": 20.0, "y": 11.0}, {"x": 26.0, "y": 43.0}, {"x": 14.0, "y": 1.0}, {"x": 40.0, "y": 1.0}, {"x": 67.0, "y": 4.0}, {"x": 43.0, "y": 6.0}, {"x": 42.0, "y": 34.0}, {"x": 41.0, "y": 8.0}, {"x": 68.0, "y": 19.0}, {"x": 31.0, "y": 1.0}, {"x": 19.0, "y": 7.0}, {"x": 46.0, "y": 62.0}, {"x": 50.0, "y": 13.0}, {"x": 56.0, "y": 15.0}, {"x": 19.0, "y": 48.0}, {"x": 1.0, "y": 3.0}, {"x": 54.0, "y": 3.0}, {"x": 38.0, "y": 25.0}, {"x": 34.0, "y": 6.0}, {"x": 43.0, "y": 2.0}, {"x": 64.0, "y": 2.0}, {"x": 68.0, "y": 21.0}, {"x": 57.0, "y": 7.0}, {"x": 20.0, "y": 9.0}, {"x": 48.0, "y": 1.0}, {"x": 22.0, "y": 5.0}, {"x": 38.0, "y": 17.0}, {"x": 21.0, "y": 1.0}, {"x": 52.0, "y": 1.0}, {"x": 60.0, "y": 12.0}, {"x": 26.0, "y": 16.0}, {"x": 37.0, "y": 55.0}, {"x": 90.0, "y": 31.0}, {"x": 62.0, "y": 5.0}, {"x": 39.0, "y": 2.0}, {"x": 15.0, "y": 62.0}, {"x": 1.0, "y": 0.0}, {"x": 1.0, "y": 7.0}, {"x": 26.0, "y": 63.0}, {"x": 45.0, "y": 43.0}, {"x": 59.0, "y": 1.0}, {"x": 54.0, "y": 8.0}, {"x": 24.0, "y": 18.0}, {"x": 44.0, "y": 56.0}, {"x": 32.0, "y": 9.0}, {"x": 32.0, "y": 1.0}, {"x": 40.0, "y": 12.0}, {"x": 26.0, "y": 17.0}, {"x": 12.0, "y": 3.0}, {"x": 1.0, "y": 1.0}, {"x": 36.0, "y": 0.0}, {"x": 48.0, "y": 8.0}, {"x": 27.0, "y": 5.0}, {"x": 32.0, "y": 23.0}, {"x": 23.0, "y": 12.0}, {"x": 25.0, "y": 0.0}, {"x": 16.0, "y": 1.0}, {"x": 50.0, "y": 9.0}, {"x": 47.0, "y": 1.0}, {"x": 53.0, "y": 8.0}, {"x": 48.0, "y": 18.0}, {"x": 48.0, "y": 15.0}, {"x": 15.0, "y": 34.0}, {"x": 62.0, "y": 7.0}, {"x": 2.0, "y": 2.0}, {"x": 39.0, "y": 9.0}, {"x": 60.0, "y": 2.0}, {"x": 25.0, "y": 8.0}, {"x": 42.0, "y": 34.0}, {"x": 33.0, "y": 43.0}, {"x": 3.0, "y": 40.0}, {"x": 70.0, "y": 1.0}, {"x": 61.0, "y": 26.0}, {"x": 35.0, "y": 4.0}, {"x": 57.0, "y": 40.0}, {"x": 44.0, "y": 21.0}, {"x": 14.0, "y": 10.0}, {"x": 48.0, "y": 1.0}, {"x": 36.0, "y": 20.0}, {"x": 24.0, "y": 5.0}, {"x": 33.0, "y": 16.0}, {"x": 55.0, "y": 9.0}, {"x": 34.0, "y": 9.0}, {"x": 31.0, "y": 20.0}, {"x": 53.0, "y": 7.0}, {"x": 27.0, "y": 26.0}, {"x": 64.0, "y": 6.0}, {"x": 41.0, "y": 7.0}, {"x": 54.0, "y": 2.0}, {"x": 13.0, "y": 16.0}, {"x": 66.0, "y": 4.0}, {"x": 44.0, "y": 8.0}, {"x": 2.0, "y": 12.0}, {"x": 59.0, "y": 25.0}, {"x": 34.0, "y": 5.0}, {"x": 37.0, "y": 10.0}, {"x": 53.0, "y": 2.0}, {"x": 41.0, "y": 9.0}, {"x": 36.0, "y": 18.0}, {"x": 74.0, "y": 3.0}, {"x": 24.0, "y": 7.0}, {"x": 16.0, "y": 5.0}, {"x": 63.0, "y": 1.0}, {"x": 29.0, "y": 4.0}, {"x": 18.0, "y": 12.0}, {"x": 23.0, "y": 37.0}, {"x": 36.0, "y": 22.0}, {"x": 54.0, "y": 2.0}, {"x": 11.0, "y": 19.0}, {"x": 34.0, "y": 17.0}, {"x": 26.0, "y": 9.0}, {"x": 50.0, "y": 0.0}, {"x": 14.0, "y": 1.0}, {"x": 48.0, "y": 3.0}, {"x": 55.0, "y": 17.0}, {"x": 28.0, "y": 13.0}, {"x": 64.0, "y": 14.0}, {"x": 51.0, "y": 3.0}, {"x": 78.0, "y": 9.0}, {"x": 19.0, "y": 3.0}, {"x": 22.0, "y": 6.0}, {"x": 32.0, "y": 7.0}, {"x": 49.0, "y": 17.0}, {"x": 45.0, "y": 6.0}, {"x": 2.0, "y": 6.0}, {"x": 35.0, "y": 8.0}, {"x": 54.0, "y": 52.0}, {"x": 58.0, "y": 4.0}, {"x": 91.0, "y": 8.0}, {"x": 52.0, "y": 15.0}, {"x": 51.0, "y": 2.0}, {"x": 27.0, "y": 19.0}, {"x": 40.0, "y": 3.0}, {"x": 30.0, "y": 20.0}, {"x": 27.0, "y": 4.0}, {"x": 36.0, "y": 5.0}, {"x": 28.0, "y": 6.0}, {"x": 26.0, "y": 14.0}, {"x": 13.0, "y": 23.0}, {"x": 1.0, "y": 10.0}, {"x": 52.0, "y": 11.0}, {"x": 19.0, "y": 1.0}, {"x": 36.0, "y": 23.0}, {"x": 48.0, "y": 17.0}, {"x": 53.0, "y": 6.0}, {"x": 52.0, "y": 55.0}, {"x": 27.0, "y": 6.0}, {"x": 18.0, "y": 1.0}, {"x": 52.0, "y": 2.0}, {"x": 72.0, "y": 2.0}, {"x": 64.0, "y": 4.0}, {"x": 28.0, "y": 10.0}, {"x": 21.0, "y": 1.0}, {"x": 45.0, "y": 4.0}, {"x": 48.0, "y": 7.0}, {"x": 94.0, "y": 3.0}, {"x": 16.0, "y": 15.0}, {"x": 72.0, "y": 18.0}, {"x": 86.0, "y": 24.0}, {"x": 2.0, "y": 3.0}, {"x": 62.0, "y": 7.0}, {"x": 9.0, "y": 11.0}, {"x": 50.0, "y": 2.0}, {"x": 69.0, "y": 5.0}, {"x": 64.0, "y": 13.0}, {"x": 22.0, "y": 8.0}, {"x": 41.0, "y": 11.0}, {"x": 53.0, "y": 6.0}, {"x": 19.0, "y": 17.0}, {"x": 59.0, "y": 4.0}, {"x": 44.0, "y": 18.0}, {"x": 50.0, "y": 0.0}, {"x": 31.0, "y": 4.0}, {"x": 25.0, "y": 6.0}, {"x": 32.0, "y": 31.0}, {"x": 65.0, "y": 1.0}, {"x": 64.0, "y": 17.0}, {"x": 33.0, "y": 15.0}, {"x": 34.0, "y": 2.0}, {"x": 25.0, "y": 9.0}, {"x": 28.0, "y": 11.0}, {"x": 40.0, "y": 3.0}, {"x": 20.0, "y": 2.0}, {"x": 58.0, "y": 9.0}, {"x": 36.0, "y": 17.0}, {"x": 25.0, "y": 1.0}, {"x": 37.0, "y": 4.0}, {"x": 51.0, "y": 4.0}, {"x": 21.0, "y": 8.0}, {"x": 22.0, "y": 18.0}, {"x": 64.0, "y": 0.0}, {"x": 46.0, "y": 4.0}, {"x": 18.0, "y": 2.0}, {"x": 33.0, "y": 0.0}, {"x": 40.0, "y": 2.0}, {"x": 24.0, "y": 14.0}, {"x": 36.0, "y": 3.0}, {"x": 30.0, "y": 6.0}, {"x": 43.0, "y": 13.0}, {"x": 49.0, "y": 4.0}, {"x": 37.0, "y": 48.0}, {"x": 59.0, "y": 1.0}, {"x": 82.0, "y": 13.0}, {"x": 38.0, "y": 10.0}, {"x": 26.0, "y": 6.0}, {"x": 79.0, "y": 4.0}, {"x": 23.0, "y": 36.0}, {"x": 40.0, "y": 2.0}, {"x": 78.0, "y": 3.0}, {"x": 65.0, "y": 7.0}, {"x": 59.0, "y": 1.0}, {"x": 57.0, "y": 20.0}, {"x": 47.0, "y": 3.0}, {"x": 29.0, "y": 8.0}, {"x": 69.0, "y": 8.0}, {"x": 25.0, "y": 1.0}, {"x": 63.0, "y": 20.0}, {"x": 28.0, "y": 14.0}, {"x": 52.0, "y": 3.0}, {"x": 38.0, "y": 62.0}, {"x": 91.0, "y": 52.0}, {"x": 26.0, "y": 10.0}, {"x": 31.0, "y": 8.0}, {"x": 57.0, "y": 3.0}, {"x": 36.0, "y": 4.0}, {"x": 49.0, "y": 4.0}, {"x": 53.0, "y": 7.0}, {"x": 77.0, "y": 1.0}, {"x": 51.0, "y": 19.0}, {"x": 31.0, "y": 15.0}, {"x": 68.0, "y": 5.0}, {"x": 53.0, "y": 3.0}, {"x": 56.0, "y": 7.0}, {"x": 45.0, "y": 0.0}, {"x": 57.0, "y": 2.0}, {"x": 1.0, "y": 7.0}, {"x": 24.0, "y": 11.0}, {"x": 43.0, "y": 15.0}, {"x": 14.0, "y": 3.0}, {"x": 42.0, "y": 5.0}, {"x": 35.0, "y": 1.0}, {"x": 59.0, "y": 8.0}, {"x": 48.0, "y": 4.0}, {"x": 41.0, "y": 5.0}, {"x": 1.0, "y": 8.0}, {"x": 50.0, "y": 7.0}, {"x": 16.0, "y": 3.0}, {"x": 24.0, "y": 7.0}, {"x": 41.0, "y": 22.0}, {"x": 34.0, "y": 38.0}, {"x": 36.0, "y": 10.0}, {"x": 48.0, "y": 10.0}, {"x": 61.0, "y": 1.0}, {"x": 4.0, "y": 10.0}, {"x": 44.0, "y": 14.0}, {"x": 45.0, "y": 4.0}, {"x": 30.0, "y": 17.0}, {"x": 42.0, "y": 0.0}, {"x": 35.0, "y": 3.0}, {"x": 11.0, "y": 1.0}, {"x": 59.0, "y": 55.0}, {"x": 8.0, "y": 13.0}, {"x": 45.0, "y": 1.0}, {"x": 59.0, "y": 5.0}, {"x": 56.0, "y": 4.0}, {"x": 27.0, "y": 2.0}, {"x": 34.0, "y": 5.0}, {"x": 17.0, "y": 7.0}, {"x": 1.0, "y": 55.0}, {"x": 43.0, "y": 9.0}, {"x": 24.0, "y": 9.0}, {"x": 60.0, "y": 6.0}, {"x": 36.0, "y": 11.0}, {"x": 52.0, "y": 3.0}, {"x": 36.0, "y": 2.0}, {"x": 40.0, "y": 2.0}, {"x": 45.0, "y": 4.0}, {"x": 52.0, "y": 3.0}, {"x": 54.0, "y": 2.0}, {"x": 55.0, "y": 26.0}, {"x": 35.0, "y": 4.0}, {"x": 23.0, "y": 33.0}, {"x": 46.0, "y": 8.0}, {"x": 51.0, "y": 1.0}, {"x": 48.0, "y": 11.0}, {"x": 49.0, "y": 15.0}, {"x": 38.0, "y": 10.0}, {"x": 1.0, "y": 3.0}, {"x": 43.0, "y": 8.0}, {"x": 52.0, "y": 20.0}, {"x": 37.0, "y": 0.0}, {"x": 51.0, "y": 5.0}, {"x": 51.0, "y": 14.0}, {"x": 64.0, "y": 16.0}, {"x": 32.0, "y": 13.0}, {"x": 41.0, "y": 3.0}, {"x": 35.0, "y": 0.0}, {"x": 60.0, "y": 22.0}, {"x": 70.0, "y": 18.0}, {"x": 39.0, "y": 5.0}, {"x": 18.0, "y": 12.0}, {"x": 55.0, "y": 12.0}, {"x": 44.0, "y": 5.0}, {"x": 15.0, "y": 8.0}, {"x": 20.0, "y": 5.0}, {"x": 59.0, "y": 1.0}, {"x": 54.0, "y": 2.0}, {"x": 57.0, "y": 17.0}, {"x": 64.0, "y": 35.0}, {"x": 19.0, "y": 6.0}, {"x": 40.0, "y": 4.0}, {"x": 28.0, "y": 12.0}, {"x": 25.0, "y": 37.0}, {"x": 43.0, "y": 1.0}, {"x": 1.0, "y": 1.0}, {"x": 30.0, "y": 21.0}, {"x": 46.0, "y": 21.0}, {"x": 52.0, "y": 1.0}, {"x": 4.0, "y": 3.0}, {"x": 58.0, "y": 1.0}, {"x": 42.0, "y": 5.0}, {"x": 28.0, "y": 63.0}, {"x": 21.0, "y": 29.0}, {"x": 11.0, "y": 7.0}, {"x": 30.0, "y": 8.0}, {"x": 4.0, "y": 8.0}, {"x": 49.0, "y": 9.0}, {"x": 20.0, "y": 13.0}, {"x": 62.0, "y": 1.0}, {"x": 33.0, "y": 6.0}, {"x": 30.0, "y": 40.0}, {"x": 84.0, "y": 4.0}, {"x": 60.0, "y": 22.0}, {"x": 65.0, "y": 9.0}, {"x": 31.0, "y": 1.0}, {"x": 57.0, "y": 1.0}, {"x": 43.0, "y": 4.0}, {"x": 46.0, "y": 14.0}, {"x": 50.0, "y": 11.0}, {"x": 66.0, "y": 8.0}, {"x": 22.0, "y": 6.0}, {"x": 33.0, "y": 5.0}, {"x": 63.0, "y": 13.0}, {"x": 69.0, "y": 7.0}, {"x": 9.0, "y": 15.0}, {"x": 26.0, "y": 2.0}, {"x": 13.0, "y": 9.0}, {"x": 74.0, "y": 6.0}, {"x": 51.0, "y": 6.0}, {"x": 24.0, "y": 11.0}, {"x": 34.0, "y": 3.0}, {"x": 45.0, "y": 3.0}, {"x": 36.0, "y": 8.0}, {"x": 35.0, "y": 1.0}, {"x": 1.0, "y": 5.0}, {"x": 47.0, "y": 6.0}, {"x": 49.0, "y": 1.0}, {"x": 17.0, "y": 2.0}, {"x": 60.0, "y": 37.0}, {"x": 32.0, "y": 9.0}, {"x": 41.0, "y": 6.0}, {"x": 46.0, "y": 2.0}, {"x": 28.0, "y": 4.0}, {"x": 31.0, "y": 14.0}, {"x": 95.0, "y": 11.0}, {"x": 20.0, "y": 7.0}, {"x": 36.0, "y": 15.0}, {"x": 27.0, "y": 2.0}, {"x": 34.0, "y": 9.0}, {"x": 77.0, "y": 7.0}, {"x": 49.0, "y": 20.0}, {"x": 83.0, "y": 3.0}, {"x": 40.0, "y": 16.0}, {"x": 29.0, "y": 20.0}, {"x": 60.0, "y": 4.0}, {"x": 50.0, "y": 1.0}, {"x": 69.0, "y": 1.0}, {"x": 48.0, "y": 2.0}, {"x": 62.0, "y": 31.0}, {"x": 33.0, "y": 2.0}, {"x": 43.0, "y": 8.0}, {"x": 67.0, "y": 4.0}, {"x": 52.0, "y": 1.0}, {"x": 55.0, "y": 16.0}, {"x": 39.0, "y": 8.0}, {"x": 40.0, "y": 12.0}, {"x": 19.0, "y": 18.0}, {"x": 40.0, "y": 64.0}, {"x": 44.0, "y": 7.0}, {"x": 19.0, "y": 5.0}, {"x": 40.0, "y": 11.0}, {"x": 40.0, "y": 4.0}, {"x": 49.0, "y": 1.0}, {"x": 40.0, "y": 2.0}, {"x": 60.0, "y": 7.0}, {"x": 41.0, "y": 1.0}, {"x": 1.0, "y": 4.0}, {"x": 52.0, "y": 5.0}, {"x": 22.0, "y": 6.0}, {"x": 3.0, "y": 15.0}, {"x": 70.0, "y": 1.0}, {"x": 59.0, "y": 5.0}, {"x": 65.0, "y": 2.0}, {"x": 38.0, "y": 11.0}, {"x": 36.0, "y": 8.0}, {"x": 54.0, "y": 34.0}, {"x": 55.0, "y": 13.0}, {"x": 29.0, "y": 11.0}, {"x": 60.0, "y": 0.0}, {"x": 56.0, "y": 5.0}, {"x": 2.0, "y": 5.0}, {"x": 35.0, "y": 7.0}, {"x": 47.0, "y": 20.0}, {"x": 47.0, "y": 11.0}, {"x": 37.0, "y": 18.0}, {"x": 61.0, "y": 10.0}, {"x": 33.0, "y": 2.0}, {"x": 42.0, "y": 5.0}, {"x": 63.0, "y": 7.0}, {"x": 52.0, "y": 2.0}, {"x": 17.0, "y": 3.0}, {"x": 29.0, "y": 13.0}, {"x": 56.0, "y": 14.0}, {"x": 26.0, "y": 10.0}, {"x": 34.0, "y": 0.0}, {"x": 55.0, "y": 1.0}, {"x": 18.0, "y": 7.0}, {"x": 21.0, "y": 16.0}, {"x": 27.0, "y": 7.0}, {"x": 36.0, "y": 0.0}, {"x": 21.0, "y": 1.0}, {"x": 32.0, "y": 16.0}, {"x": 25.0, "y": 7.0}, {"x": 47.0, "y": 2.0}, {"x": 61.0, "y": 5.0}, {"x": 55.0, "y": 45.0}, {"x": 43.0, "y": 8.0}, {"x": 17.0, "y": 11.0}, {"x": 47.0, "y": 4.0}, {"x": 78.0, "y": 3.0}, {"x": 30.0, "y": 1.0}, {"x": 25.0, "y": 1.0}, {"x": 45.0, "y": 26.0}, {"x": 50.0, "y": 3.0}, {"x": 41.0, "y": 7.0}, {"x": 60.0, "y": 18.0}, {"x": 40.0, "y": 2.0}, {"x": 27.0, "y": 2.0}, {"x": 30.0, "y": 5.0}, {"x": 57.0, "y": 6.0}, {"x": 20.0, "y": 38.0}, {"x": 58.0, "y": 5.0}, {"x": 14.0, "y": 9.0}, {"x": 21.0, "y": 39.0}, {"x": 41.0, "y": 0.0}, {"x": 16.0, "y": 2.0}, {"x": 26.0, "y": 1.0}, {"x": 41.0, "y": 15.0}, {"x": 81.0, "y": 5.0}, {"x": 41.0, "y": 27.0}, {"x": 36.0, "y": 1.0}, {"x": 47.0, "y": 10.0}, {"x": 28.0, "y": 13.0}, {"x": 34.0, "y": 15.0}, {"x": 30.0, "y": 20.0}, {"x": 64.0, "y": 1.0}, {"x": 57.0, "y": 12.0}, {"x": 91.0, "y": 2.0}, {"x": 23.0, "y": 62.0}, {"x": 42.0, "y": 6.0}, {"x": 50.0, "y": 44.0}, {"x": 79.0, "y": 4.0}, {"x": 53.0, "y": 6.0}, {"x": 42.0, "y": 6.0}, {"x": 65.0, "y": 7.0}, {"x": 49.0, "y": 3.0}, {"x": 36.0, "y": 4.0}, {"x": 19.0, "y": 11.0}, {"x": 64.0, "y": 0.0}, {"x": 20.0, "y": 0.0}, {"x": 29.0, "y": 2.0}, {"x": 25.0, "y": 4.0}, {"x": 15.0, "y": 11.0}, {"x": 15.0, "y": 1.0}, {"x": 37.0, "y": 3.0}, {"x": 27.0, "y": 10.0}, {"x": 30.0, "y": 2.0}, {"x": 47.0, "y": 0.0}, {"x": 62.0, "y": 22.0}, {"x": 38.0, "y": 7.0}, {"x": 48.0, "y": 34.0}, {"x": 47.0, "y": 3.0}, {"x": 45.0, "y": 1.0}, {"x": 48.0, "y": 14.0}, {"x": 22.0, "y": 23.0}, {"x": 22.0, "y": 31.0}, {"x": 34.0, "y": 19.0}], "source": {"kind": "scatter", "x": "edad", "y": "dias_espera", "limit": 1200}}]}</script>
+  <script id="themes-data" type="application/json">{"swiss-light": {"bg": "#f6f7f9", "surface": "#ffffff", "border": "#e2e6ec", "text": "#0f172a", "muted": "#64748b", "accent": "#0f172a", "palette": ["#0f172a", "#2563eb", "#0d9488", "#d97706", "#dc2626", "#7c3aed", "#475569"]}, "obsidian-bi": {"bg": "#0b0f17", "surface": "#131a26", "border": "#222d40", "text": "#f1f5f9", "muted": "#94a3b8", "accent": "#38bdf8", "palette": ["#38bdf8", "#34d399", "#fbbf24", "#f87171", "#a78bfa", "#2dd4bf", "#94a3b8"]}, "ft-editorial": {"bg": "#fff1e5", "surface": "#fff9f5", "border": "#e6d2c1", "text": "#1f1610", "muted": "#6e5a4f", "accent": "#990f3d", "palette": ["#990f3d", "#0d7680", "#0f5499", "#c25900", "#5c6b73", "#7a3e65", "#a67c52"]}}</script>
+  <script id="rows-data" type="application/json">{"cols": ["sede", "especialidad", "estado_cita", "mes", "fecha_atencion", "copago_cop", "edad", "dias_espera"], "rows": [["Clínica Central", "Medicina General", "Atendida", "Noviembre", "2026-11-02", "4500", "48", "12"], ["Unidad Occidente", "Ginecología", "No asistió", "Agosto", "2026-08-06", "0", "40", "15"], ["Clínica Central", "Medicina General", "No asistió", "Enero", "2026-01-28", "4500", "51", "5"], ["Sede Sur", "Ginecología", "Atendida", "Julio", "2026-07-04", "14000", "52", "10"], ["Unidad Occidente", "Pediatría", "No asistió", "Abril", "2026-04-17", "4500", "29", "12"], ["Sede Sur", "Medicina General", "Atendida", "Mayo", "2026-05-29", "4500", "45", "14"], ["Sede Sur", "Ginecología", "Atendida", "Julio", "2026-07-17", "0", "13", "19"], ["Sede Norte", "Dermatología", "Atendida", "Marzo", "2026-03-31", "0", "67", "14"], ["Sede Norte", "Ortopedia", "Atendida", "Junio", "2026-06-10", "0", "20", "2"], ["Sede Norte", "Pediatría", "Atendida", "Noviembre", "2026-11-10", "4500", "33", "13"], ["Sede Sur", "Ginecología", "No asistió", "Febrero", "2026-02-19", "14000", "58", "14"], ["Unidad Occidente", "Dermatología", "No asistió", "Noviembre", "2026-11-27", "0", "41", "5"], ["Sede Norte", "Medicina General", "Atendida", "Febrero", "2026-02-02", "4500", "16", "6"], ["Sede Norte", "Dermatología", "Atendida", "Octubre", "2026-10-25", "15500", "23", "7"], ["Sede Sur", "Ortopedia", "Atendida", "Octubre", "2026-10-22", "", "6", "2"], ["Centro Especializado Oriente", "Ortopedia", "No asistió", "Agosto", "2026-08-20", "16000", "47", "25"], ["Sede Sur", "Pediatría", "Atendida", "Junio", "2026-06-23", "4500", "38", "10"], ["Sede Sur", "Dermatología", "Atendida", "Mayo", "2026-05-02", "0", "53", "12"], ["Clínica Central", "Medicina General", "Atendida", "Mayo", "2026-05-26", "4500", "50", "1"], ["Sede Sur", "Cardiología", "Atendida", "Junio", "2026-06-26", "18500", "29", "5"], ["Clínica Central", "Pediatría", "Atendida", "Marzo", "2026-03-27", "4500", "1", "1"], ["Unidad Occidente", "Medicina General", "Atendida", "Septiembre", "2026-09-03", "4500", "68", "5"], ["Centro Especializado Oriente", "Ginecología", "Atendida", "Noviembre", "2026-11-25", "0", "46", "6"], ["Centro Especializado Oriente", "Ginecología", "Atendida", "Abril", "2026-04-26", "14000", "41", "7"], ["Sede Sur", "Medicina General", "Atendida", "Abril", "2026-04-19", "4500", "62", "1"], ["Clínica Central", "Pediatría", "Atendida", "Julio", "2026-07-21", "4500", "24", "18"], ["Sede Norte", "Medicina General", "Atendida", "Octubre", "2026-10-06", "4500", "30", "5"], ["Clínica Central", "Ortopedia", "Atendida", "Julio", "2026-07-24", "0", "11", "3"], ["Sede Sur", "Medicina General", "Cancelada", "Septiembre", "2026-09-25", "", "40", "9"], ["Unidad Occidente", "Pediatría", "Atendida", "Enero", "2026-01-19", "4500", "32", "11"], ["Sede Sur", "Cardiología", "Atendida", "Julio", "2026-07-06", "18500", "36", "7"], ["Sede Norte", "Medicina General", "Atendida", "Septiembre", "2026-09-13", "4500", "53", "9"], ["Clínica Central", "Medicina General", "No asistió", "Octubre", "2026-10-02", "4500", "18", "23"], ["Unidad Occidente", "Cardiología", "Atendida", "Abril", "2026-04-20", "18500", "4", "10"], ["Sede Sur", "Ortopedia", "No asistió", "Febrero", "2026-02-22", "16000", "63", "36"], ["Sede Norte", "Pediatría", "Cancelada", "Marzo", "2026-03-05", "4500", "28", "1"], ["Sede Norte", "Medicina General", "Atendida", "Octubre", "2026-10-17", "0", "28", "6"], ["Centro Especializado Oriente", "Ginecología", "Cancelada", "Enero", "2026-01-15", "14000", "63", "6"], ["Sede Sur", "Cardiología", "Atendida", "Octubre", "2026-10-15", "18500", "84", "16"], ["Sede Norte", "Medicina General", "Atendida", "Noviembre", "2026-11-02", "0", "52", "6"], ["Sede Norte", "Pediatría", "Atendida", "Abril", "2026-04-17", "4500", "59", "28"], ["Clínica Central", "Medicina General", "No asistió", "Marzo", "2026-03-22", "4500", "53", "1"], ["Sede Norte", "Pediatría", "Atendida", "Junio", "2026-06-03", "4500", "40", "7"], ["Sede Norte", "Cardiología", "Atendida", "Septiembre", "2026-09-03", "18500", "53", "17"], ["Sede Sur", "Medicina General", "Atendida", "Septiembre", "2026-09-06", "0", "65", "2"], ["Sede Norte", "Pediatría", "Atendida", "Junio", "2026-06-19", "0", "59", "5"], ["Sede Sur", "Ortopedia", "No asistió", "Febrero", "2026-02-22", "16000", "39", "10"], ["Sede Sur", "Cardiología", "Atendida", "Agosto", "2026-08-01", "18500", "41", "0"], ["Sede Norte", "Pediatría", "Atendida", "Agosto", "2026-08-13", "4500", "41", "0"], ["Clínica Central", "Pediatría", "Cancelada", "Julio", "2026-07-16", "4500", "22", "2"], ["Clínica Central", "Cardiología", "Atendida", "Julio", "2026-07-16", "18500", "11", "11"], ["Clínica Central", "Cardiología", "Atendida", "Enero", "2026-01-07", "18500", "29", "2"], ["Sede Norte", "Medicina General", "Atendida", "Julio", "2026-07-08", "0", "36", "5"], ["Centro Especializado Oriente", "Dermatología", "Atendida", "Febrero", "2026-02-06", "15500", "66", "8"], ["Centro Especializado Oriente", "Cardiología", "Atendida", "Mayo", "2026-05-02", "18500", "46", "6"], ["Centro Especializado Oriente", "Pediatría", "No asistió", "Febrero", "2026-02-08", "4500", "13", "43"], ["Sede Norte", "Medicina General", "Atendida", "Enero", "2026-01-29", "4500", "28", "25"], ["Unidad Occidente", "Cardiología", "No asistió", "Junio", "2026-06-14", "0", "33", "2"], ["Sede Norte", "Ginecología", "Atendida", "Marzo", "2026-03-14", "0", "64", "7"], ["Sede Sur", "Cardiología", "Cancelada", "Agosto", "2026-08-01", "0", "46", "1"], ["Sede Norte", "Ginecología", "Atendida", "Octubre", "2026-10-10", "0", "48", "0"], ["Sede Norte", "Medicina General", "Atendida", "Enero", "2026-01-01", "4500", "20", "9"], ["Sede Norte", "Medicina General", "Atendida", "Agosto", "2026-08-29", "4500", "45", "0"], ["Sede Norte", "Medicina General", "Atendida", "Mayo", "2026-05-16", "0", "41", "17"], ["Centro Especializado Oriente", "Cardiología", "Atendida", "Septiembre", "2026-09-30", "18500", "78", "64"], ["Sede Norte", "Medicina General", "Atendida", "Enero", "2026-01-28", "4500", "48", "15"], ["Sede Sur", "Ginecología", "Atendida", "Abril", "2026-04-18", "14000", "47", "6"], ["Clínica Central", "Ginecología", "Atendida", "Junio", "2026-06-11", "14000", "43", "15"], ["Sede Sur", "Medicina General", "Atendida", "Mayo", "2026-05-21", "4500", "31", "10"], ["Unidad Occidente", "Ortopedia", "Atendida", "Noviembre", "2026-11-29", "16000", "1", "6"], ["Sede Norte", "Pediatría", "Atendida", "Noviembre", "2026-11-01", "4500", "56", "12"], ["Clínica Central", "Medicina General", "Atendida", "Julio", "2026-07-23", "4500", "46", "12"], ["Sede Norte", "Ginecología", "Atendida", "Mayo", "2026-05-26", "14000", "73", "7"], ["Clínica Central", "Medicina General", "Atendida", "Julio", "2026-07-25", "4500", "30", "3"], ["Clínica Central", "Medicina General", "Atendida", "Noviembre", "2026-11-24", "0", "66", "7"], ["Clínica Central", "Pediatría", "No asistió", "Junio", "2026-06-29", "4500", "16", "12"], ["Sede Norte", "Pediatría", "Atendida", "Septiembre", "2026-09-05", "4500", "21", "11"], ["Clínica Central", "Pediatría", "Atendida", "Mayo", "2026-05-21", "4500", "14", "0"], ["Centro Especializado Oriente", "Ortopedia", "Atendida", "Abril", "2026-04-20", "16000", "33", "10"], ["Sede Norte", "Pediatría", "Cancelada", "Febrero", "2026-02-17", "4500", "28", "2"], ["Centro Especializado Oriente", "Ginecología", "Atendida", "Julio", "2026-07-25", "14000", "30", "5"], ["Unidad Occidente", "Medicina General", "Cancelada", "Julio", "2026-07-06", "4500", "10", "4"], ["Unidad Occidente", "Ortopedia", "Atendida", "Marzo", "2026-03-16", "16000", "25", "10"], ["Sede Norte", "Ortopedia", "Atendida", "Abril", "2026-04-25", "16000", "38", "0"], ["Sede Norte", "Pediatría", "Atendida", "Septiembre", "2026-09-07", "0", "59", "2"], ["Clínica Central", "Ginecología", "Atendida", "Julio", "2026-07-20", "14000", "41", "15"], ["Sede Norte", "Cardiología", "Cancelada", "Marzo", "2026-03-27", "18500", "32", "7"], ["Centro Especializado Oriente", "Pediatría", "Atendida", "Junio", "2026-06-09", "4500", "69", "2"], ["Sede Norte", "Medicina General", "No asistió", "Abril", "2026-04-10", "0", "26", "18"], ["Centro Especializado Oriente", "Medicina General", "Atendida", "Octubre", "2026-10-30", "4500", "33", "2"], ["Centro Especializado Oriente", "Medicina General", "Atendida", "Septiembre", "2026-09-23", "4500", "4", "1"], ["Sede Norte", "Ginecología", "No asistió", "Octubre", "2026-10-11", "14000", "21", "13"], ["Sede Norte", "Cardiología", "Atendida", "Enero", "2026-01-05", "0", "30", "6"], ["Unidad Occidente", "Ortopedia", "Atendida", "Agosto", "2026-08-01", "16000", "6", "5"], ["Clínica Central", "Medicina General", "No asistió", "Noviembre", "2026-11-27", "4500", "48", "60"], ["Unidad Occidente", "Medicina General", "Atendida", "Enero", "2026-01-25", "4500", "51", "5"], ["Clínica Central", "Pediatría", "Atendida", "Octubre", "2026-10-27", "4500", "30", "8"], ["Unidad Occidente", "Medicina General", "No asistió", "Mayo", "2026-05-03", "4500", "41", "12"], ["Clínica Central", "Pediatría", "Atendida", "Octubre", "2026-10-31", "4500", "39", "3"], ["Sede Norte", "Medicina General", "Atendida", "Septiembre", "2026-09-07", "4500", "26", "5"], ["Sede Sur", "Ginecología", "Atendida", "Febrero", "2026-02-26", "14000", "62", "4"], ["Clínica Central", "Ortopedia", "Atendida", "Enero", "2026-01-21", "16000", "7", "2"], ["Unidad Occidente", "Pediatría", "Atendida", "Abril", "2026-04-28", "0", "48", "23"], ["Clínica Central", "Medicina General", "Atendida", "Noviembre", "2026-11-12", "4500", "41", "13"], ["Clínica Central", "Ginecología", "Atendida", "Noviembre", "2026-11-30", "0", "49", "9"], ["Sede Norte", "Ortopedia", "Atendida", "Marzo", "2026-03-08", "0", "32", "3"], ["Sede Norte", "Medicina General", "Atendida", "Mayo", "2026-05-24", "4500", "44", "4"], ["Clínica Central", "Cardiología", "Atendida", "Julio", "2026-07-14", "18500", "27", "14"], ["Clínica Central", "Ginecología", "Atendida", "Junio", "2026-06-11", "14000", "16", "3"], ["Sede Norte", "Ginecología", "Atendida", "Octubre", "2026-10-30", "0", "20", "11"], ["Unidad Occidente", "Cardiología", "Atendida", "Junio", "2026-06-28", "18500", "26", "43"], ["Sede Sur", "Medicina General", "No asistió", "Marzo", "2026-03-18", "4500", "14", "1"], ["Sede Norte", "Medicina General", "Atendida", "Junio", "2026-06-25", "0", "40", "1"], ["Centro Especializado Oriente", "Medicina General", "No asistió", "Agosto", "2026-08-16", "4500", "67", "4"], ["Clínica Central", "Pediatría", "Atendida", "Junio", "2026-06-04", "4500", "43", "6"], ["Sede Sur", "Pediatría", "Atendida", "Mayo", "2026-05-15", "0", "42", "34"], ["Unidad Occidente", "Ginecología", "Atendida", "Octubre", "2026-10-22", "14000", "41", "8"], ["Sede Norte", "Pediatría", "No asistió", "Enero", "2026-01-29", "4500", "68", "19"], ["Centro Especializado Oriente", "Ortopedia", "Atendida", "Noviembre", "2026-11-25", "16000", "31", "1"], ["Sede Norte", "Medicina General", "Atendida", "Agosto", "2026-08-19", "4500", "19", "7"], ["Sede Norte", "Medicina General", "Cancelada", "Octubre", "2026-10-28", "4500", "46", "62"], ["Clínica Central", "Cardiología", "Atendida", "Septiembre", "2026-09-29", "18500", "50", "13"], ["Sede Sur", "Ginecología", "Atendida", "Febrero", "2026-02-16", "14000", "56", "15"], ["Sede Sur", "Dermatología", "No asistió", "Agosto", "2026-08-13", "15500", "19", "48"], ["Clínica Central", "Medicina General", "Atendida", "Junio", "2026-06-15", "0", "1", "3"], ["Sede Norte", "Pediatría", "Atendida", "Marzo", "2026-03-16", "0", "54", "3"], ["Sede Norte", "Medicina General", "Atendida", "Noviembre", "2026-11-10", "0", "38", "25"], ["Sede Norte", "Cardiología", "Atendida", "Marzo", "2026-03-07", "0", "34", "6"], ["Unidad Occidente", "Medicina General", "Atendida", "Julio", "2026-07-17", "4500", "43", "2"], ["Clínica Central", "Ortopedia", "Cancelada", "Agosto", "2026-08-15", "16000", "64", "2"], ["Clínica Central", "Cardiología", "Cancelada", "Marzo", "2026-03-28", "0", "68", "21"], ["Sede Norte", "Dermatología", "Atendida", "Julio", "2026-07-04", "15500", "57", "7"], ["Sede Sur", "Cardiología", "Atendida", "Octubre", "2026-10-04", "18500", "20", "9"], ["Clínica Central", "Cardiología", "Cancelada", "Junio", "2026-06-23", "0", "48", "1"], ["Sede Norte", "Ortopedia", "Cancelada", "Agosto", "2026-08-25", "16000", "22", "5"], ["Centro Especializado Oriente", "Cardiología", "No asistió", "Noviembre", "2026-11-01", "18500", "38", "17"], ["Sede Norte", "Ortopedia", "Atendida", "Enero", "2026-01-30", "0", "21", "1"], ["Clínica Central", "Dermatología", "Atendida", "Septiembre", "2026-09-24", "15500", "52", "1"], ["Clínica Central", "Ortopedia", "Atendida", "Mayo", "2026-05-16", "16000", "60", "12"], ["Sede Sur", "Medicina General", "Atendida", "Agosto", "2026-08-25", "4500", "26", "16"], ["Sede Norte", "Cardiología", "Atendida", "Octubre", "2026-10-22", "18500", "37", "55"], ["Sede Norte", "Cardiología", "No asistió", "Agosto", "2026-08-14", "0", "90", "31"], ["Sede Sur", "Medicina General", "Cancelada", "Octubre", "2026-10-03", "4500", "62", "5"], ["Clínica Central", "Medicina General", "Atendida", "Mayo", "2026-05-25", "0", "39", "2"], ["Sede Norte", "Ginecología", "Atendida", "Junio", "2026-06-30", "14000", "15", "62"], ["Sede Sur", "Ginecología", "Atendida", "Febrero", "2026-02-04", "14000", "1", "0"], ["Sede Norte", "Medicina General", "Atendida", "Octubre", "2026-10-24", "4500", "1", "7"], ["Sede Norte", "Ortopedia", "Atendida", "Septiembre", "2026-09-22", "0", "26", "63"], ["Sede Sur", "Medicina General", "Atendida", "Julio", "2026-07-27", "4500", "45", "43"], ["Centro Especializado Oriente", "Dermatología", "Atendida", "Enero", "2026-01-27", "15500", "59", "1"], ["Sede Sur", "Dermatología", "Cancelada", "Agosto", "2026-08-20", "15500", "54", "8"], ["Unidad Occidente", "Medicina General", "Atendida", "Mayo", "2026-05-11", "4500", "24", "18"], ["Sede Norte", "Medicina General", "Cancelada", "Enero", "2026-01-03", "0", "44", "56"], ["Clínica Central", "Ortopedia", "No asistió", "Julio", "2026-07-12", "16000", "32", "9"], ["Sede Norte", "Cardiología", "Atendida", "Junio", "2026-06-23", "0", "32", "1"], ["Clínica Central", "Medicina General", "No asistió", "Agosto", "2026-08-10", "4500", "40", "12"], ["Centro Especializado Oriente", "Pediatría", "Atendida", "Agosto", "2026-08-22", "4500", "26", "17"], ["Centro Especializado Oriente", "Pediatría", "Atendida", "Noviembre", "2026-11-22", "4500", "12", "3"], ["Clínica Central", "Medicina General", "Atendida", "Octubre", "2026-10-06", "4500", "1", "1"], ["Unidad Occidente", "Medicina General", "Atendida", "Abril", "2026-04-02", "4500", "36", "0"], ["Clínica Central", "Pediatría", "No asistió", "Marzo", "2026-03-03", "4500", "48", "8"], ["Sede Norte", "Medicina General", "Atendida", "Mayo", "2026-05-08", "4500", "27", "5"], ["Centro Especializado Oriente", "Cardiología", "Atendida", "Abril", "2026-04-05", "18500", "32", "23"], ["Clínica Central", "Medicina General", "Atendida", "Marzo", "2026-03-16", "4500", "23", "12"], ["Sede Norte", "Medicina General", "Atendida", "Enero", "2026-01-29", "4500", "25", "0"], ["Sede Norte", "Pediatría", "Atendida", "Enero", "2026-01-19", "4500", "16", "1"], ["Clínica Central", "Cardiología", "Atendida", "Mayo", "2026-05-28", "18500", "50", "9"], ["Sede Norte", "Medicina General", "No asistió", "Enero", "2026-01-11", "4500", "47", "1"], ["Unidad Occidente", "Ginecología", "Atendida", "Noviembre", "2026-11-30", "14000", "53", "8"], ["Unidad Occidente", "Pediatría", "Atendida", "Junio", "2026-06-05", "4500", "48", "18"], ["Sede Sur", "Dermatología", "No asistió", "Enero", "2026-01-09", "15500", "48", "15"], ["Sede Sur", "Cardiología", "Atendida", "Mayo", "2026-05-14", "18500", "15", "34"], ["Sede Norte", "Medicina General", "No asistió", "Septiembre", "2026-09-12", "4500", "62", "7"], ["Clínica Central", "Ginecología", "No asistió", "Julio", "2026-07-10", "14000", "2", "2"], ["Sede Norte", "Ginecología", "Atendida", "Abril", "2026-04-27", "14000", "39", "9"], ["Sede Sur", "Cardiología", "Atendida", "Noviembre", "2026-11-05", "0", "60", "2"], ["Clínica Central", "Medicina General", "Cancelada", "Enero", "2026-01-26", "4500", "25", "8"], ["Sede Sur", "Medicina General", "No asistió", "Enero", "2026-01-19", "0", "42", "34"], ["Unidad Occidente", "Pediatría", "Atendida", "Marzo", "2026-03-15", "4500", "33", "43"], ["Sede Sur", "Cardiología", "No asistió", "Septiembre", "2026-09-01", "18500", "3", "40"], ["Sede Sur", "Ginecología", "Atendida", "Mayo", "2026-05-15", "14000", "70", "1"], ["Centro Especializado Oriente", "Cardiología", "Atendida", "Febrero", "2026-02-13", "18500", "61", "26"], ["Sede Sur", "Cardiología", "Atendida", "Septiembre", "2026-09-05", "18500", "35", "4"], ["Sede Sur", "Dermatología", "Atendida", "Agosto", "2026-08-21", "15500", "57", "40"], ["Unidad Occidente", "Ginecología", "No asistió", "Agosto", "2026-08-28", "0", "44", "21"], ["Centro Especializado Oriente", "Medicina General", "Atendida", "Marzo", "2026-03-09", "4500", "14", "10"], ["Sede Norte", "Ortopedia", "Atendida", "Julio", "2026-07-19", "0", "48", "1"], ["Sede Norte", "Dermatología", "Atendida", "Enero", "2026-01-24", "0", "36", "20"], ["Sede Sur", "Medicina General", "Atendida", "Mayo", "2026-05-18", "0", "24", "5"], ["Sede Sur", "Medicina General", "No asistió", "Mayo", "2026-05-06", "4500", "33", "16"], ["Clínica Central", "Ortopedia", "Cancelada", "Julio", "2026-07-03", "16000", "55", "9"], ["Sede Norte", "Ortopedia", "Atendida", "Noviembre", "2026-11-26", "16000", "34", "9"], ["Sede Sur", "Pediatría", "No asistió", "Junio", "2026-06-13", "4500", "31", "20"], ["Sede Sur", "Dermatología", "Atendida", "Septiembre", "2026-09-07", "15500", "53", "7"], ["Clínica Central", "Medicina General", "Atendida", "Noviembre", "2026-11-12", "4500", "27", "26"], ["Unidad Occidente", "Pediatría", "No asistió", "Julio", "2026-07-01", "4500", "64", "6"], ["Sede Sur", "Dermatología", "No asistió", "Octubre", "2026-10-03", "15500", "41", "7"], ["Clínica Central", "Dermatología", "Atendida", "Marzo", "2026-03-27", "15500", "54", "2"], ["Sede Norte", "Medicina General", "Atendida", "Mayo", "2026-05-21", "4500", "13", "16"], ["Sede Norte", "Cardiología", "Atendida", "Octubre", "2026-10-15", "18500", "66", "4"], ["Clínica Central", "Medicina General", "Atendida", "Octubre", "2026-10-04", "4500", "44", "8"], ["Sede Norte", "Ginecología", "Atendida", "Agosto", "2026-08-15", "14000", "2", "12"], ["Clínica Central", "Cardiología", "Atendida", "Agosto", "2026-08-30", "0", "59", "25"], ["Clínica Central", "Pediatría", "Atendida", "Septiembre", "2026-09-01", "4500", "34", "5"], ["Centro Especializado Oriente", "Pediatría", "Atendida", "Octubre", "2026-10-01", "4500", "37", "10"], ["Unidad Occidente", "Medicina General", "Atendida", "Agosto", "2026-08-04", "4500", "53", "2"], ["Sede Norte", "Cardiología", "Atendida", "Octubre", "2026-10-07", "18500", "41", "9"], ["Clínica Central", "Pediatría", "Atendida", "Noviembre", "2026-11-24", "4500", "36", "18"], ["Clínica Central", "Medicina General", "Atendida", "Agosto", "2026-08-12", "0", "74", "3"], ["Centro Especializado Oriente", "Ortopedia", "Atendida", "Septiembre", "2026-09-21", "16000", "24", "7"], ["Sede Norte", "Pediatría", "No asistió", "Noviembre", "2026-11-23", "4500", "16", "5"], ["Clínica Central", "Cardiología", "Atendida", "Mayo", "2026-05-17", "18500", "63", "1"], ["Clínica Central", "Pediatría", "Atendida", "Marzo", "2026-03-16", "0", "29", "4"], ["Sede Sur", "Dermatología", "Atendida", "Abril", "2026-04-08", "15500", "18", "12"], ["Sede Norte", "Ortopedia", "No asistió", "Marzo", "2026-03-19", "16000", "23", "37"], ["Sede Sur", "Dermatología", "Atendida", "Julio", "2026-07-21", "15500", "36", "22"], ["Clínica Central", "Ortopedia", "Cancelada", "Enero", "2026-01-05", "16000", "54", "2"], ["Unidad Occidente", "Pediatría", "Atendida", "Septiembre", "2026-09-25", "4500", "11", "19"], ["Clínica Central", "Medicina General", "No asistió", "Septiembre", "2026-09-17", "4500", "34", "17"], ["Clínica Central", "Medicina General", "Atendida", "Septiembre", "2026-09-23", "4500", "26", "9"], ["Sede Norte", "Cardiología", "Cancelada", "Abril", "2026-04-14", "18500", "50", "0"], ["Clínica Central", "Medicina General", "Atendida", "Septiembre", "2026-09-19", "0", "14", "1"], ["Sede Norte", "Ginecología", "Cancelada", "Mayo", "2026-05-13", "14000", "48", "3"], ["Sede Norte", "Ginecología", "No asistió", "Octubre", "2026-10-22", "14000", "55", "17"], ["Clínica Central", "Pediatría", "Atendida", "Julio", "2026-07-07", "0", "28", "13"], ["Sede Sur", "Cardiología", "Atendida", "Octubre", "2026-10-11", "0", "64", "14"], ["Clínica Central", "Ginecología", "Atendida", "Marzo", "2026-03-01", "0", "51", "3"], ["Sede Norte", "Dermatología", "Atendida", "Enero", "2026-01-22", "15500", "78", "9"], ["Sede Norte", "Cardiología", "Atendida", "Febrero", "2026-02-22", "0", "19", "3"], ["Sede Norte", "Pediatría", "Atendida", "Julio", "2026-07-13", "4500", "22", "6"], ["Clínica Central", "Medicina General", "Atendida", "Agosto", "2026-08-15", "4500", "32", "7"], ["Clínica Central", "Medicina General", "Atendida", "Abril", "2026-04-23", "0", "49", "17"], ["Clínica Central", "Medicina General", "No asistió", "Mayo", "2026-05-06", "4500", "45", "6"], ["Sede Norte", "Ortopedia", "Atendida", "Agosto", "2026-08-19", "16000", "2", "6"], ["Sede Norte", "Medicina General", "Atendida", "Mayo", "2026-05-12", "4500", "35", "8"], ["Sede Norte", "Pediatría", "No asistió", "Abril", "2026-04-12", "4500", "54", "52"], ["Sede Norte", "Cardiología", "Atendida", "Noviembre", "2026-11-17", "0", "58", "4"], ["Sede Sur", "Medicina General", "No asistió", "Junio", "2026-06-28", "4500", "91", "8"], ["Sede Sur", "Pediatría", "No asistió", "Mayo", "2026-05-02", "0", "52", "15"], ["Unidad Occidente", "Dermatología", "Cancelada", "Marzo", "2026-03-02", "15500", "51", "2"], ["Sede Sur", "Medicina General", "No asistió", "Marzo", "2026-03-07", "4500", "27", "19"], ["Unidad Occidente", "Ginecología", "Cancelada", "Julio", "2026-07-23", "14000", "40", "3"], ["Unidad Occidente", "Medicina General", "No asistió", "Marzo", "2026-03-11", "4500", "30", "20"], ["Sede Sur", "Ortopedia", "No asistió", "Octubre", "2026-10-29", "16000", "27", "4"], ["Centro Especializado Oriente", "Cardiología", "Atendida", "Junio", "2026-06-14", "18500", "36", "5"], ["Clínica Central", "Medicina General", "Atendida", "Junio", "2026-06-08", "4500", "28", "6"], ["Sede Sur", "Ortopedia", "Atendida", "Septiembre", "2026-09-18", "16000", "26", "14"], ["Clínica Central", "Ortopedia", "No asistió", "Abril", "2026-04-08", "0", "13", "23"], ["Sede Sur", "Cardiología", "Atendida", "Noviembre", "2026-11-27", "18500", "1", "10"], ["Sede Sur", "Pediatría", "Atendida", "Octubre", "2026-10-30", "4500", "52", "11"], ["Unidad Occidente", "Medicina General", "No asistió", "Julio", "2026-07-16", "4500", "19", "1"], ["Unidad Occidente", "Dermatología", "Atendida", "Marzo", "2026-03-18", "15500", "36", "23"], ["Centro Especializado Oriente", "Medicina General", "No asistió", "Agosto", "2026-08-05", "4500", "48", "17"], ["Sede Norte", "Pediatría", "Atendida", "Mayo", "2026-05-22", "4500", "53", "6"], ["Unidad Occidente", "Medicina General", "Atendida", "Junio", "2026-06-03", "4500", "52", "55"], ["Sede Sur", "Pediatría", "Atendida", "Marzo", "2026-03-16", "4500", "27", "6"], ["Clínica Central", "Medicina General", "No asistió", "Mayo", "2026-05-09", "4500", "18", "1"], ["Centro Especializado Oriente", "Dermatología", "Cancelada", "Octubre", "2026-10-18", "0", "52", "2"], ["Unidad Occidente", "Medicina General", "Atendida", "Abril", "2026-04-20", "4500", "72", "2"], ["Sede Norte", "Ortopedia", "No asistió", "Noviembre", "2026-11-09", "0", "64", "4"], ["Unidad Occidente", "Pediatría", "Atendida", "Enero", "2026-01-13", "0", "28", "10"], ["Sede Norte", "Ortopedia", "Atendida", "Enero", "2026-01-30", "0", "21", "1"], ["Clínica Central", "Pediatría", "Atendida", "Marzo", "2026-03-25", "4500", "45", "4"], ["Centro Especializado Oriente", "Medicina General", "Atendida", "Febrero", "2026-02-13", "4500", "48", "7"], ["Sede Norte", "Medicina General", "Atendida", "Marzo", "2026-03-22", "4500", "94", "3"], ["Sede Sur", "Pediatría", "Atendida", "Octubre", "2026-10-29", "4500", "16", "15"], ["Clínica Central", "Dermatología", "Cancelada", "Junio", "2026-06-01", "15500", "72", "18"], ["Unidad Occidente", "Pediatría", "Cancelada", "Mayo", "2026-05-05", "0", "86", "24"], ["Clínica Central", "Ortopedia", "Atendida", "Julio", "2026-07-11", "16000", "2", "3"], ["Sede Norte", "Medicina General", "No asistió", "Septiembre", "2026-09-12", "4500", "62", "7"], ["Sede Norte", "Medicina General", "Atendida", "Junio", "2026-06-01", "4500", "9", "11"], ["Unidad Occidente", "Medicina General", "Atendida", "Noviembre", "2026-11-12", "4500", "50", "2"], ["Sede Sur", "Dermatología", "Atendida", "Septiembre", "2026-09-15", "0", "69", "5"], ["Sede Norte", "Dermatología", "Atendida", "Junio", "2026-06-06", "15500", "64", "13"], ["Sede Sur", "Cardiología", "Atendida", "Enero", "2026-01-17", "18500", "22", "8"], ["Sede Norte", "Ortopedia", "No asistió", "Mayo", "2026-05-31", "16000", "41", "11"], ["Centro Especializado Oriente", "Cardiología", "No asistió", "Septiembre", "2026-09-06", "0", "53", "6"], ["Clínica Central", "Ginecología", "Atendida", "Noviembre", "2026-11-10", "14000", "19", "17"], ["Sede Sur", "Medicina General", "Atendida", "Junio", "2026-06-15", "4500", "59", "4"], ["Unidad Occidente", "Medicina General", "No asistió", "Febrero", "2026-02-01", "4500", "44", "18"], ["Centro Especializado Oriente", "Pediatría", "Atendida", "Noviembre", "2026-11-28", "4500", "50", "0"], ["Unidad Occidente", "Cardiología", "No asistió", "Marzo", "2026-03-14", "18500", "31", "4"], ["Sede Norte", "Medicina General", "No asistió", "Abril", "2026-04-23", "4500", "25", "6"], ["Unidad Occidente", "Medicina General", "No asistió", "Marzo", "2026-03-16", "4500", "32", "31"], ["Clínica Central", "Medicina General", "Atendida", "Octubre", "2026-10-09", "4500", "65", "1"], ["Sede Sur", "Pediatría", "No asistió", "Junio", "2026-06-10", "4500", "64", "17"], ["Sede Norte", "Cardiología", "Atendida", "Marzo", "2026-03-24", "0", "33", "15"], ["Unidad Occidente", "Dermatología", "Atendida", "Junio", "2026-06-26", "0", "34", "2"], ["Unidad Occidente", "Cardiología", "Cancelada", "Febrero", "2026-02-24", "18500", "25", "9"], ["Unidad Occidente", "Pediatría", "Atendida", "Agosto", "2026-08-04", "4500", "28", "11"], ["Clínica Central", "Ginecología", "No asistió", "Febrero", "2026-02-22", "14000", "40", "3"], ["Sede Sur", "Pediatría", "Atendida", "Marzo", "2026-03-19", "4500", "20", "2"], ["Sede Norte", "Ginecología", "Cancelada", "Noviembre", "2026-11-29", "14000", "58", "9"], ["Sede Norte", "Ortopedia", "Atendida", "Octubre", "2026-10-22", "16000", "36", "17"], ["Clínica Central", "Dermatología", "Atendida", "Julio", "2026-07-29", "15500", "25", "1"], ["Clínica Central", "Dermatología", "Atendida", "Abril", "2026-04-13", "15500", "37", "4"], ["Sede Sur", "Ginecología", "Atendida", "Marzo", "2026-03-15", "14000", "51", "4"], ["Unidad Occidente", "Cardiología", "Atendida", "Enero", "2026-01-20", "18500", "21", "8"], ["Sede Norte", "Ginecología", "No asistió", "Junio", "2026-06-21", "", "22", "18"], ["Clínica Central", "Medicina General", "Atendida", "Noviembre", "2026-11-08", "4500", "64", "0"], ["Sede Sur", "Ginecología", "Atendida", "Julio", "2026-07-13", "14000", "46", "4"], ["Clínica Central", "Pediatría", "Cancelada", "Noviembre", "2026-11-27", "4500", "18", "2"], ["Sede Sur", "Ortopedia", "Atendida", "Mayo", "2026-05-02", "16000", "33", "0"], ["Clínica Central", "Ginecología", "Atendida", "Agosto", "2026-08-27", "14000", "40", "2"], ["Sede Sur", "Pediatría", "Atendida", "Enero", "2026-01-17", "4500", "24", "14"], ["Unidad Occidente", "Pediatría", "Cancelada", "Febrero", "2026-02-28", "4500", "36", "3"], ["Clínica Central", "Cardiología", "Atendida", "Julio", "2026-07-05", "18500", "30", "6"], ["Clínica Central", "Ortopedia", "Atendida", "Junio", "2026-06-07", "0", "43", "13"], ["Sede Sur", "Pediatría", "Atendida", "Noviembre", "2026-11-16", "4500", "49", "4"], ["Clínica Central", "Cardiología", "No asistió", "Marzo", "2026-03-03", "0", "37", "48"], ["Centro Especializado Oriente", "Pediatría", "No asistió", "Febrero", "2026-02-08", "4500", "59", "1"], ["Sede Norte", "Medicina General", "Atendida", "Abril", "2026-04-13", "4500", "82", "13"], ["Unidad Occidente", "Ortopedia", "Atendida", "Septiembre", "2026-09-07", "16000", "38", "10"], ["Unidad Occidente", "Cardiología", "No asistió", "Enero", "2026-01-25", "18500", "26", "6"], ["Clínica Central", "Cardiología", "No asistió", "Julio", "2026-07-23", "18500", "79", "4"], ["Sede Norte", "Medicina General", "No asistió", "Junio", "2026-06-07", "4500", "23", "36"], ["Clínica Central", "Cardiología", "Atendida", "Enero", "2026-01-04", "18500", "40", "2"], ["Sede Norte", "Pediatría", "Atendida", "Noviembre", "2026-11-13", "4500", "78", "3"], ["Sede Sur", "Ortopedia", "Atendida", "Mayo", "2026-05-03", "0", "65", "7"], ["Sede Norte", "Ortopedia", "Atendida", "Noviembre", "2026-11-01", "16000", "59", "1"], ["Sede Sur", "Medicina General", "Atendida", "Octubre", "2026-10-09", "0", "57", "20"], ["Clínica Central", "Ginecología", "Atendida", "Febrero", "2026-02-04", "14000", "47", "3"], ["Clínica Central", "Medicina General", "Cancelada", "Enero", "2026-01-06", "4500", "29", "8"], ["Sede Norte", "Medicina General", "Atendida", "Enero", "2026-01-16", "4500", "69", "8"], ["Sede Sur", "Dermatología", "Cancelada", "Abril", "2026-04-13", "0", "25", "1"], ["Sede Sur", "Ginecología", "Atendida", "Abril", "2026-04-03", "14000", "63", "20"], ["Unidad Occidente", "Ortopedia", "Atendida", "Mayo", "2026-05-04", "16000", "28", "14"], ["Centro Especializado Oriente", "Ortopedia", "No asistió", "Abril", "2026-04-09", "16000", "52", "3"], ["Clínica Central", "Cardiología", "No asistió", "Marzo", "2026-03-13", "18500", "38", "62"], ["Sede Sur", "Dermatología", "Atendida", "Mayo", "2026-05-08", "15500", "91", "52"], ["Clínica Central", "Pediatría", "Atendida", "Octubre", "2026-10-11", "4500", "26", "10"], ["Clínica Central", "Medicina General", "Atendida", "Abril", "2026-04-04", "4500", "31", "8"], ["Sede Norte", "Pediatría", "Atendida", "Marzo", "2026-03-05", "4500", "57", "3"], ["Clínica Central", "Pediatría", "No asistió", "Febrero", "2026-02-16", "4500", "36", "4"], ["Unidad Occidente", "Medicina General", "Atendida", "Junio", "2026-06-03", "4500", "49", "4"], ["Clínica Central", "Dermatología", "Atendida", "Septiembre", "2026-09-29", "15500", "53", "7"], ["Sede Norte", "Ortopedia", "Cancelada", "Noviembre", "2026-11-11", "", "77", "1"], ["Clínica Central", "Dermatología", "Atendida", "Febrero", "2026-02-21", "0", "51", "19"], ["Sede Norte", "Ortopedia", "Atendida", "Octubre", "2026-10-03", "16000", "31", "15"], ["Unidad Occidente", "Ortopedia", "Atendida", "Agosto", "2026-08-30", "16000", "68", "5"], ["Sede Norte", "Pediatría", "Atendida", "Septiembre", "2026-09-23", "4500", "53", "3"], ["Sede Sur", "Ginecología", "No asistió", "Enero", "2026-01-19", "14000", "56", "7"], ["Centro Especializado Oriente", "Pediatría", "Atendida", "Septiembre", "2026-09-25", "4500", "45", "0"], ["Sede Sur", "Pediatría", "Atendida", "Agosto", "2026-08-17", "4500", "57", "2"], ["Clínica Central", "Medicina General", "Atendida", "Abril", "2026-04-17", "4500", "1", "7"], ["Unidad Occidente", "Cardiología", "Atendida", "Octubre", "2026-10-19", "", "24", "11"], ["Sede Sur", "Pediatría", "No asistió", "Mayo", "2026-05-23", "4500", "43", "15"], ["Clínica Central", "Pediatría", "Atendida", "Septiembre", "2026-09-09", "0", "14", "3"], ["Centro Especializado Oriente", "Cardiología", "Atendida", "Febrero", "2026-02-28", "18500", "42", "5"], ["Sede Norte", "Ginecología", "Atendida", "Marzo", "2026-03-01", "14000", "35", "1"], ["Sede Norte", "Ortopedia", "Atendida", "Mayo", "2026-05-07", "16000", "59", "8"], ["Sede Norte", "Dermatología", "Atendida", "Septiembre", "2026-09-01", "0", "48", "4"], ["Clínica Central", "Medicina General", "Atendida", "Marzo", "2026-03-18", "4500", "41", "5"], ["Clínica Central", "Ginecología", "Atendida", "Octubre", "2026-10-23", "14000", "1", "8"], ["Unidad Occidente", "Medicina General", "Atendida", "Octubre", "2026-10-19", "4500", "50", "7"], ["Centro Especializado Oriente", "Medicina General", "Atendida", "Mayo", "2026-05-01", "4500", "16", "3"], ["Sede Norte", "Medicina General", "Atendida", "Marzo", "2026-03-10", "4500", "24", "7"], ["Sede Norte", "Ortopedia", "Atendida", "Agosto", "2026-08-07", "16000", "41", "22"], ["Centro Especializado Oriente", "Medicina General", "No asistió", "Septiembre", "2026-09-20", "4500", "34", "38"], ["Clínica Central", "Pediatría", "Atendida", "Mayo", "2026-05-19", "4500", "36", "10"], ["Sede Sur", "Medicina General", "Atendida", "Junio", "2026-06-04", "0", "48", "10"], ["Sede Norte", "Pediatría", "No asistió", "Enero", "2026-01-29", "0", "61", "1"], ["Unidad Occidente", "Cardiología", "Atendida", "Abril", "2026-04-20", "18500", "4", "10"], ["Unidad Occidente", "Medicina General", "Atendida", "Agosto", "2026-08-16", "4500", "44", "14"], ["Sede Sur", "Ortopedia", "Atendida", "Octubre", "2026-10-26", "16000", "45", "4"], ["Sede Norte", "Ortopedia", "No asistió", "Marzo", "2026-03-03", "16000", "30", "17"], ["Sede Sur", "Ortopedia", "Atendida", "Septiembre", "2026-09-12", "16000", "42", "0"], ["Sede Sur", "Dermatología", "Atendida", "Agosto", "2026-08-24", "15500", "35", "3"], ["Sede Norte", "Medicina General", "Atendida", "Octubre", "2026-10-27", "4500", "11", "1"], ["Sede Sur", "Medicina General", "Atendida", "Agosto", "2026-08-21", "4500", "59", "55"], ["Sede Sur", "Medicina General", "Atendida", "Agosto", "2026-08-17", "4500", "8", "13"], ["Sede Norte", "Ortopedia", "Atendida", "Julio", "2026-07-12", "16000", "45", "1"], ["Clínica Central", "Pediatría", "Atendida", "Octubre", "2026-10-04", "4500", "59", "5"], ["Sede Sur", "Pediatría", "No asistió", "Mayo", "2026-05-23", "4500", "56", "4"], ["Clínica Central", "Pediatría", "No asistió", "Octubre", "2026-10-07", "4500", "27", "2"], ["Clínica Central", "Ortopedia", "Atendida", "Mayo", "2026-05-29", "16000", "34", "5"], ["Unidad Occidente", "Cardiología", "Atendida", "Marzo", "2026-03-10", "0", "17", "7"], ["Sede Norte", "Ginecología", "Atendida", "Abril", "2026-04-16", "14000", "1", "55"], ["Sede Sur", "Cardiología", "Atendida", "Febrero", "2026-02-11", "18500", "43", "9"], ["Clínica Central", "Medicina General", "Atendida", "Enero", "2026-01-22", "4500", "24", "9"], ["Unidad Occidente", "Dermatología", "Atendida", "Abril", "2026-04-24", "0", "60", "6"], ["Sede Sur", "Cardiología", "Atendida", "Enero", "2026-01-17", "18500", "36", "11"], ["Sede Sur", "Pediatría", "Atendida", "Marzo", "2026-03-18", "4500", "52", "3"], ["Centro Especializado Oriente", "Ortopedia", "Atendida", "Marzo", "2026-03-02", "16000", "36", "2"], ["Centro Especializado Oriente", "Medicina General", "Atendida", "Mayo", "2026-05-18", "4500", "40", "2"], ["Clínica Central", "Medicina General", "No asistió", "Marzo", "2026-03-23", "4500", "45", "4"], ["Unidad Occidente", "Medicina General", "Atendida", "Junio", "2026-06-26", "4500", "52", "3"], ["Clínica Central", "Cardiología", "Atendida", "Noviembre", "2026-11-20", "18500", "54", "2"], ["Sede Norte", "Medicina General", "No asistió", "Noviembre", "2026-11-21", "0", "55", "26"], ["Clínica Central", "Cardiología", "Atendida", "Enero", "2026-01-04", "18500", "35", "4"], ["Sede Sur", "Cardiología", "Atendida", "Noviembre", "2026-11-03", "18500", "23", "33"], ["Sede Sur", "Medicina General", "Atendida", "Noviembre", "2026-11-25", "4500", "46", "8"], ["Unidad Occidente", "Medicina General", "Atendida", "Mayo", "2026-05-28", "4500", "51", "1"], ["Sede Sur", "Medicina General", "No asistió", "Octubre", "2026-10-28", "0", "48", "11"], ["Clínica Central", "Ginecología", "Atendida", "Febrero", "2026-02-28", "14000", "49", "15"], ["Sede Norte", "Ortopedia", "Atendida", "Septiembre", "2026-09-05", "16000", "38", "10"], ["Centro Especializado Oriente", "Cardiología", "No asistió", "Septiembre", "2026-09-19", "18500", "1", "3"], ["Unidad Occidente", "Ortopedia", "Atendida", "Junio", "2026-06-07", "0", "43", "8"], ["Sede Norte", "Cardiología", "No asistió", "Octubre", "2026-10-10", "0", "52", "20"], ["Centro Especializado Oriente", "Ortopedia", "Atendida", "Abril", "2026-04-13", "16000", "37", "0"], ["Sede Norte", "Cardiología", "Atendida", "Febrero", "2026-02-16", "18500", "51", "5"], ["Sede Sur", "Medicina General", "Atendida", "Septiembre", "2026-09-13", "4500", "51", "14"], ["Unidad Occidente", "Ortopedia", "No asistió", "Febrero", "2026-02-17", "0", "64", "16"], ["Unidad Occidente", "Medicina General", "Atendida", "Mayo", "2026-05-22", "4500", "32", "13"], ["Sede Norte", "Ginecología", "No asistió", "Agosto", "2026-08-26", "0", "41", "3"], ["Clínica Central", "Cardiología", "Atendida", "Agosto", "2026-08-11", "18500", "35", "0"], ["Sede Norte", "Ginecología", "Atendida", "Octubre", "2026-10-15", "14000", "60", "22"], ["Unidad Occidente", "Medicina General", "Atendida", "Mayo", "2026-05-09", "4500", "70", "18"], ["Centro Especializado Oriente", "Ginecología", "Cancelada", "Mayo", "2026-05-07", "14000", "39", "5"], ["Sede Sur", "Medicina General", "Atendida", "Marzo", "2026-03-12", "4500", "18", "12"], ["Sede Norte", "Cardiología", "No asistió", "Abril", "2026-04-15", "18500", "55", "12"], ["Centro Especializado Oriente", "Pediatría", "No asistió", "Julio", "2026-07-20", "4500", "44", "5"], ["Clínica Central", "Medicina General", "Atendida", "Octubre", "2026-10-30", "0", "15", "8"], ["Clínica Central", "Pediatría", "Atendida", "Agosto", "2026-08-25", "4500", "20", "5"], ["Unidad Occidente", "Medicina General", "Atendida", "Agosto", "2026-08-03", "4500", "59", "1"], ["Clínica Central", "Ginecología", "Atendida", "Octubre", "2026-10-10", "14000", "54", "2"], ["Sede Norte", "Pediatría", "No asistió", "Septiembre", "2026-09-18", "4500", "57", "17"], ["Clínica Central", "Medicina General", "Atendida", "Mayo", "2026-05-21", "4500", "64", "35"], ["Sede Norte", "Ortopedia", "Atendida", "Octubre", "2026-10-24", "16000", "19", "6"], ["Sede Sur", "Cardiología", "No asistió", "Febrero", "2026-02-27", "18500", "40", "4"], ["Sede Sur", "Pediatría", "Atendida", "Julio", "2026-07-27", "", "28", "12"], ["Clínica Central", "Pediatría", "Cancelada", "Noviembre", "2026-11-05", "4500", "25", "37"], ["Clínica Central", "Medicina General", "Atendida", "Mayo", "2026-05-27", "4500", "43", "1"], ["Sede Norte", "Ortopedia", "Atendida", "Mayo", "2026-05-16", "0", "1", "1"], ["Clínica Central", "Medicina General", "Atendida", "Junio", "2026-06-08", "", "30", "21"], ["Clínica Central", "Medicina General", "Atendida", "Marzo", "2026-03-12", "0", "46", "21"], ["Sede Sur", "Medicina General", "Atendida", "Octubre", "2026-10-14", "4500", "52", "1"], ["Clínica Central", "Medicina General", "Atendida", "Mayo", "2026-05-30", "", "4", "3"], ["Clínica Central", "Cardiología", "Atendida", "Febrero", "2026-02-28", "18500", "58", "1"], ["Unidad Occidente", "Cardiología", "Atendida", "Octubre", "2026-10-07", "0", "42", "5"], ["Sede Sur", "Ginecología", "Cancelada", "Mayo", "2026-05-23", "0", "28", "63"], ["Clínica Central", "Medicina General", "Atendida", "Septiembre", "2026-09-17", "4500", "21", "29"], ["Unidad Occidente", "Pediatría", "No asistió", "Marzo", "2026-03-12", "4500", "11", "7"], ["Clínica Central", "Pediatría", "Atendida", "Octubre", "2026-10-27", "4500", "30", "8"], ["Unidad Occidente", "Ortopedia", "No asistió", "Junio", "2026-06-16", "16000", "4", "8"], ["Unidad Occidente", "Ortopedia", "Atendida", "Agosto", "2026-08-08", "16000", "49", "9"], ["Sede Sur", "Cardiología", "Atendida", "Febrero", "2026-02-02", "18500", "20", "13"], ["Sede Sur", "Medicina General", "No asistió", "Julio", "2026-07-27", "4500", "62", "1"], ["Clínica Central", "Ginecología", "Atendida", "Septiembre", "2026-09-01", "14000", "33", "6"], ["Centro Especializado Oriente", "Cardiología", "Atendida", "Octubre", "2026-10-30", "18500", "30", "40"], ["Clínica Central", "Ginecología", "Atendida", "Abril", "2026-04-13", "14000", "84", "4"], ["Sede Norte", "Ginecología", "Atendida", "Octubre", "2026-10-15", "14000", "60", "22"], ["Sede Sur", "Pediatría", "Atendida", "Julio", "2026-07-10", "0", "65", "9"], ["Centro Especializado Oriente", "Ginecología", "Atendida", "Marzo", "2026-03-24", "14000", "31", "1"], ["Centro Especializado Oriente", "Pediatría", "Atendida", "Junio", "2026-06-10", "4500", "57", "1"], ["Sede Norte", "Medicina General", "No asistió", "Junio", "2026-06-19", "4500", "43", "4"], ["Sede Norte", "Ortopedia", "Atendida", "Enero", "2026-01-15", "16000", "46", "14"], ["Sede Norte", "Cardiología", "No asistió", "Junio", "2026-06-04", "18500", "50", "11"], ["Sede Norte", "Medicina General", "Atendida", "Junio", "2026-06-19", "0", "66", "8"], ["Centro Especializado Oriente", "Medicina General", "No asistió", "Agosto", "2026-08-28", "4500", "22", "6"], ["Centro Especializado Oriente", "Medicina General", "No asistió", "Enero", "2026-01-26", "4500", "33", "5"], ["Clínica Central", "Medicina General", "Atendida", "Febrero", "2026-02-04", "4500", "63", "13"], ["Clínica Central", "Ortopedia", "Atendida", "Febrero", "2026-02-28", "16000", "69", "7"], ["Sede Norte", "Pediatría", "Cancelada", "Mayo", "2026-05-07", "4500", "9", "15"], ["Centro Especializado Oriente", "Pediatría", "Atendida", "Agosto", "2026-08-05", "0", "26", "2"], ["Sede Sur", "Pediatría", "Atendida", "Marzo", "2026-03-20", "4500", "13", "9"], ["Sede Norte", "Medicina General", "Cancelada", "Septiembre", "2026-09-16", "0", "74", "6"], ["Unidad Occidente", "Medicina General", "Atendida", "Octubre", "2026-10-31", "0", "51", "6"], ["Unidad Occidente", "Medicina General", "Atendida", "Febrero", "2026-02-21", "4500", "24", "11"], ["Sede Norte", "Cardiología", "No asistió", "Julio", "2026-07-11", "0", "34", "3"], ["Clínica Central", "Medicina General", "Atendida", "Enero", "2026-01-27", "", "45", "3"], ["Sede Norte", "Medicina General", "Atendida", "Agosto", "2026-08-09", "4500", "36", "8"], ["Sede Norte", "Cardiología", "Atendida", "Junio", "2026-06-04", "18500", "35", "1"], ["Sede Norte", "Dermatología", "Atendida", "Junio", "2026-06-26", "15500", "1", "5"], ["Clínica Central", "Ortopedia", "Atendida", "Julio", "2026-07-11", "16000", "47", "6"], ["Sede Norte", "Cardiología", "Atendida", "Julio", "2026-07-07", "18500", "49", "1"], ["Sede Sur", "Pediatría", "Atendida", "Mayo", "2026-05-20", "0", "17", "2"], ["Unidad Occidente", "Ortopedia", "Atendida", "Marzo", "2026-03-16", "0", "60", "37"], ["Clínica Central", "Cardiología", "Cancelada", "Marzo", "2026-03-23", "18500", "32", "9"], ["Clínica Central", "Cardiología", "Atendida", "Noviembre", "2026-11-17", "", "41", "6"], ["Clínica Central", "Pediatría", "No asistió", "Septiembre", "2026-09-23", "4500", "46", "2"], ["Sede Sur", "Ginecología", "Cancelada", "Abril", "2026-04-02", "14000", "28", "4"], ["Clínica Central", "Medicina General", "No asistió", "Septiembre", "2026-09-22", "4500", "31", "14"], ["Clínica Central", "Pediatría", "Cancelada", "Junio", "2026-06-07", "4500", "95", "11"], ["Sede Norte", "Medicina General", "No asistió", "Agosto", "2026-08-08", "4500", "20", "7"], ["Sede Sur", "Ortopedia", "No asistió", "Septiembre", "2026-09-04", "16000", "36", "15"], ["Centro Especializado Oriente", "Ginecología", "Atendida", "Septiembre", "2026-09-04", "14000", "27", "2"], ["Centro Especializado Oriente", "Medicina General", "Atendida", "Junio", "2026-06-23", "4500", "34", "9"], ["Clínica Central", "Medicina General", "Atendida", "Junio", "2026-06-13", "4500", "77", "7"], ["Clínica Central", "Medicina General", "No asistió", "Marzo", "2026-03-25", "4500", "49", "20"], ["Clínica Central", "Cardiología", "Atendida", "Octubre", "2026-10-23", "18500", "83", "3"], ["Centro Especializado Oriente", "Ginecología", "Atendida", "Noviembre", "2026-11-03", "14000", "40", "16"], ["Sede Norte", "Pediatría", "Atendida", "Julio", "2026-07-10", "4500", "29", "20"], ["Sede Sur", "Cardiología", "Atendida", "Agosto", "2026-08-08", "18500", "60", "4"], ["Sede Sur", "Pediatría", "Atendida", "Agosto", "2026-08-29", "4500", "50", "1"], ["Clínica Central", "Medicina General", "Atendida", "Febrero", "2026-02-07", "4500", "69", "1"], ["Unidad Occidente", "Cardiología", "Atendida", "Septiembre", "2026-09-02", "18500", "48", "2"], ["Sede Sur", "Ortopedia", "No asistió", "Agosto", "2026-08-02", "16000", "62", "31"], ["Clínica Central", "Medicina General", "Atendida", "Septiembre", "2026-09-07", "4500", "33", "2"], ["Sede Norte", "Medicina General", "No asistió", "Abril", "2026-04-01", "4500", "43", "8"], ["Clínica Central", "Ginecología", "Atendida", "Mayo", "2026-05-16", "14000", "67", "4"], ["Sede Norte", "Pediatría", "Atendida", "Agosto", "2026-08-29", "4500", "52", "1"], ["Sede Sur", "Medicina General", "No asistió", "Julio", "2026-07-25", "4500", "55", "16"], ["Clínica Central", "Ortopedia", "Cancelada", "Febrero", "2026-02-24", "16000", "39", "8"], ["Sede Norte", "Medicina General", "Atendida", "Mayo", "2026-05-24", "4500", "40", "12"], ["Clínica Central", "Medicina General", "No asistió", "Marzo", "2026-03-28", "0", "19", "18"], ["Clínica Central", "Dermatología", "Atendida", "Agosto", "2026-08-01", "15500", "40", "64"], ["Sede Sur", "Medicina General", "Atendida", "Mayo", "2026-05-03", "4500", "44", "7"], ["Unidad Occidente", "Ginecología", "Atendida", "Marzo", "2026-03-06", "14000", "19", "5"], ["Clínica Central", "Cardiología", "Atendida", "Enero", "2026-01-21", "18500", "40", "11"], ["Clínica Central", "Ortopedia", "Cancelada", "Octubre", "2026-10-11", "16000", "40", "4"], ["Sede Norte", "Pediatría", "Atendida", "Noviembre", "2026-11-13", "0", "49", "1"], ["Centro Especializado Oriente", "Medicina General", "Atendida", "Mayo", "2026-05-18", "4500", "40", "2"], ["Unidad Occidente", "Ortopedia", "No asistió", "Octubre", "2026-10-20", "0", "60", "7"], ["Clínica Central", "Cardiología", "Atendida", "Abril", "2026-04-02", "18500", "41", "1"], ["Unidad Occidente", "Medicina General", "Atendida", "Enero", "2026-01-02", "4500", "1", "4"], ["Clínica Central", "Cardiología", "Atendida", "Noviembre", "2026-11-26", "18500", "52", "5"], ["Sede Sur", "Cardiología", "Atendida", "Febrero", "2026-02-26", "18500", "22", "6"], ["Sede Sur", "Medicina General", "Atendida", "Marzo", "2026-03-21", "4500", "3", "15"], ["Sede Norte", "Ortopedia", "Atendida", "Abril", "2026-04-10", "16000", "70", "1"], ["Clínica Central", "Medicina General", "Atendida", "Marzo", "2026-03-20", "0", "59", "5"], ["Clínica Central", "Medicina General", "No asistió", "Febrero", "2026-02-02", "0", "65", "2"], ["Sede Sur", "Medicina General", "Atendida", "Junio", "2026-06-13", "4500", "38", "11"], ["Clínica Central", "Medicina General", "Atendida", "Mayo", "2026-05-10", "4500", "36", "8"], ["Sede Sur", "Cardiología", "Atendida", "Mayo", "2026-05-01", "0", "54", "34"], ["Sede Sur", "Medicina General", "No asistió", "Julio", "2026-07-04", "4500", "55", "13"], ["Sede Norte", "Cardiología", "Atendida", "Septiembre", "2026-09-24", "18500", "29", "11"], ["Clínica Central", "Pediatría", "Cancelada", "Noviembre", "2026-11-02", "4500", "60", "0"], ["Sede Norte", "Pediatría", "Atendida", "Noviembre", "2026-11-15", "4500", "56", "5"], ["Clínica Central", "Ortopedia", "Atendida", "Abril", "2026-04-08", "0", "2", "5"], ["Sede Sur", "Ginecología", "Atendida", "Junio", "2026-06-16", "14000", "35", "7"], ["Clínica Central", "Ginecología", "No asistió", "Junio", "2026-06-17", "0", "47", "20"], ["Sede Sur", "Cardiología", "Atendida", "Agosto", "2026-08-25", "18500", "47", "11"], ["Unidad Occidente", "Medicina General", "Cancelada", "Julio", "2026-07-12", "4500", "37", "18"], ["Sede Sur", "Pediatría", "No asistió", "Octubre", "2026-10-04", "4500", "61", "10"], ["Unidad Occidente", "Ortopedia", "Atendida", "Marzo", "2026-03-20", "16000", "33", "2"], ["Centro Especializado Oriente", "Ortopedia", "Atendida", "Febrero", "2026-02-24", "16000", "42", "5"], ["Centro Especializado Oriente", "Cardiología", "No asistió", "Mayo", "2026-05-06", "18500", "63", "7"], ["Centro Especializado Oriente", "Ginecología", "Atendida", "Octubre", "2026-10-04", "14000", "52", "2"], ["Clínica Central", "Ginecología", "No asistió", "Mayo", "2026-05-24", "14000", "17", "3"], ["Clínica Central", "Cardiología", "Cancelada", "Junio", "2026-06-23", "18500", "29", "13"], ["Clínica Central", "Dermatología", "Atendida", "Junio", "2026-06-22", "0", "56", "14"], ["Sede Sur", "Dermatología", "Atendida", "Febrero", "2026-02-24", "15500", "26", "10"], ["Clínica Central", "Ortopedia", "Atendida", "Enero", "2026-01-04", "16000", "34", "0"], ["Sede Norte", "Medicina General", "Atendida", "Noviembre", "2026-11-11", "4500", "55", "1"], ["Clínica Central", "Medicina General", "Atendida", "Abril", "2026-04-02", "4500", "18", "7"], ["Clínica Central", "Medicina General", "Atendida", "Septiembre", "2026-09-11", "0", "21", "16"], ["Sede Norte", "Ortopedia", "Atendida", "Febrero", "2026-02-23", "16000", "27", "7"], ["Sede Sur", "Pediatría", "Atendida", "Septiembre", "2026-09-22", "4500", "36", "0"], ["Unidad Occidente", "Cardiología", "Atendida", "Octubre", "2026-10-01", "0", "21", "1"], ["Sede Norte", "Dermatología", "No asistió", "Abril", "2026-04-08", "15500", "32", "16"], ["Clínica Central", "Ortopedia", "Atendida", "Enero", "2026-01-25", "16000", "25", "7"], ["Sede Norte", "Medicina General", "Atendida", "Junio", "2026-06-25", "4500", "47", "2"], ["Unidad Occidente", "Ginecología", "No asistió", "Noviembre", "2026-11-26", "14000", "61", "5"], ["Clínica Central", "Medicina General", "Atendida", "Junio", "2026-06-09", "4500", "55", "45"], ["Sede Sur", "Pediatría", "Atendida", "Junio", "2026-06-16", "0", "43", "8"], ["Unidad Occidente", "Medicina General", "Atendida", "Julio", "2026-07-31", "4500", "17", "11"], ["Sede Norte", "Ginecología", "Atendida", "Octubre", "2026-10-28", "14000", "47", "4"], ["Sede Norte", "Medicina General", "Atendida", "Octubre", "2026-10-26", "0", "78", "3"], ["Clínica Central", "Cardiología", "Cancelada", "Julio", "2026-07-20", "18500", "30", "1"], ["Unidad Occidente", "Medicina General", "Atendida", "Agosto", "2026-08-09", "0", "25", "1"], ["Clínica Central", "Dermatología", "No asistió", "Mayo", "2026-05-07", "15500", "45", "26"], ["Sede Norte", "Pediatría", "Cancelada", "Marzo", "2026-03-09", "4500", "50", "3"], ["Clínica Central", "Medicina General", "No asistió", "Septiembre", "2026-09-29", "4500", "41", "7"], ["Sede Norte", "Medicina General", "No asistió", "Octubre", "2026-10-22", "4500", "60", "18"], ["Clínica Central", "Medicina General", "Atendida", "Octubre", "2026-10-17", "0", "40", "2"], ["Centro Especializado Oriente", "Ginecología", "Atendida", "Marzo", "2026-03-13", "0", "27", "2"], ["Sede Norte", "Medicina General", "Atendida", "Octubre", "2026-10-10", "4500", "30", "5"], ["Unidad Occidente", "Medicina General", "Atendida", "Mayo", "2026-05-15", "4500", "57", "6"], ["Clínica Central", "Medicina General", "No asistió", "Mayo", "2026-05-21", "4500", "20", "38"], ["Sede Norte", "Pediatría", "No asistió", "Abril", "2026-04-26", "4500", "58", "5"], ["Sede Sur", "Cardiología", "Atendida", "Octubre", "2026-10-24", "18500", "14", "9"], ["Sede Sur", "Ginecología", "No asistió", "Enero", "2026-01-15", "14000", "21", "39"], ["Unidad Occidente", "Ginecología", "Cancelada", "Junio", "2026-06-22", "14000", "41", "0"], ["Sede Norte", "Ortopedia", "Atendida", "Marzo", "2026-03-29", "16000", "16", "2"], ["Clínica Central", "Medicina General", "Atendida", "Mayo", "2026-05-17", "0", "26", "1"], ["Clínica Central", "Cardiología", "Atendida", "Agosto", "2026-08-27", "0", "41", "15"], ["Sede Norte", "Medicina General", "No asistió", "Marzo", "2026-03-10", "0", "81", "5"], ["Centro Especializado Oriente", "Dermatología", "No asistió", "Abril", "2026-04-09", "0", "41", "27"], ["Unidad Occidente", "Cardiología", "Cancelada", "Agosto", "2026-08-06", "18500", "36", "1"], ["Unidad Occidente", "Medicina General", "Atendida", "Marzo", "2026-03-13", "4500", "47", "10"], ["Sede Norte", "Medicina General", "Atendida", "Marzo", "2026-03-13", "0", "28", "13"], ["Unidad Occidente", "Medicina General", "Atendida", "Mayo", "2026-05-31", "4500", "34", "15"], ["Sede Sur", "Ortopedia", "Cancelada", "Septiembre", "2026-09-14", "16000", "30", "20"], ["Clínica Central", "Medicina General", "Atendida", "Abril", "2026-04-17", "4500", "64", "1"], ["Sede Sur", "Pediatría", "Atendida", "Enero", "2026-01-07", "4500", "57", "12"], ["Unidad Occidente", "Medicina General", "Atendida", "Mayo", "2026-05-27", "4500", "91", "2"], ["Clínica Central", "Medicina General", "Atendida", "Noviembre", "2026-11-18", "4500", "23", "62"], ["Unidad Occidente", "Medicina General", "Cancelada", "Mayo", "2026-05-24", "0", "42", "6"], ["Unidad Occidente", "Medicina General", "Cancelada", "Julio", "2026-07-15", "4500", "50", "44"], ["Clínica Central", "Medicina General", "Atendida", "Julio", "2026-07-07", "4500", "79", "4"], ["Sede Norte", "Cardiología", "Atendida", "Octubre", "2026-10-11", "18500", "53", "6"], ["Unidad Occidente", "Cardiología", "Atendida", "Julio", "2026-07-05", "18500", "42", "6"], ["Clínica Central", "Medicina General", "Atendida", "Junio", "2026-06-04", "4500", "65", "7"], ["Clínica Central", "Cardiología", "Atendida", "Mayo", "2026-05-16", "18500", "49", "3"], ["Unidad Occidente", "Medicina General", "Atendida", "Noviembre", "2026-11-29", "4500", "36", "4"], ["Clínica Central", "Pediatría", "Atendida", "Julio", "2026-07-03", "0", "19", "11"], ["Clínica Central", "Pediatría", "Atendida", "Noviembre", "2026-11-17", "4500", "64", "0"], ["Sede Norte", "Ortopedia", "Atendida", "Octubre", "2026-10-05", "16000", "20", "0"], ["Sede Norte", "Ortopedia", "No asistió", "Septiembre", "2026-09-24", "0", "29", "2"], ["Sede Sur", "Cardiología", "Atendida", "Marzo", "2026-03-17", "18500", "25", "4"], ["Sede Sur", "Pediatría", "No asistió", "Abril", "2026-04-29", "4500", "15", "11"], ["Unidad Occidente", "Ginecología", "Atendida", "Marzo", "2026-03-23", "14000", "15", "1"], ["Sede Norte", "Medicina General", "Atendida", "Septiembre", "2026-09-07", "4500", "37", "3"], ["Centro Especializado Oriente", "Cardiología", "No asistió", "Julio", "2026-07-02", "18500", "27", "10"], ["Centro Especializado Oriente", "Ginecología", "Atendida", "Agosto", "2026-08-02", "14000", "30", "2"], ["Clínica Central", "Pediatría", "Atendida", "Marzo", "2026-03-31", "4500", "47", "0"], ["Centro Especializado Oriente", "Pediatría", "No asistió", "Junio", "2026-06-08", "4500", "62", "22"], ["Clínica Central", "Cardiología", "Atendida", "Agosto", "2026-08-14", "18500", "38", "7"], ["Sede Norte", "Medicina General", "Atendida", "Mayo", "2026-05-31", "4500", "48", "34"], ["Sede Sur", "Cardiología", "No asistió", "Noviembre", "2026-11-23", "18500", "47", "3"], ["Sede Norte", "Medicina General", "Atendida", "Junio", "2026-06-14", "4500", "45", "1"], ["Sede Norte", "Cardiología", "Atendida", "Septiembre", "2026-09-24", "18500", "48", "14"], ["Sede Sur", "Pediatría", "No asistió", "Febrero", "2026-02-06", "0", "22", "23"], ["Centro Especializado Oriente", "Medicina General", "No asistió", "Noviembre", "2026-11-01", "4500", "22", "31"], ["Clínica Central", "Medicina General", "No asistió", "Abril", "2026-04-02", "4500", "34", "19"]]}</script>
+  <script id="filters-data" type="application/json">["sede", "especialidad", "estado_cita", "mes"]</script>
+  <script>
+    const THEMES_MAP = JSON.parse(document.getElementById("themes-data").textContent);
+    const profile = JSON.parse(document.getElementById("profile-data").textContent);
+    const RAW = JSON.parse(document.getElementById("rows-data").textContent || "{}");
+    const FILTER_COLS = JSON.parse(document.getElementById("filters-data").textContent || "[]");
+    const rowsTable = RAW.rows || [];
+    const colIndex = Object.fromEntries((RAW.cols || []).map((c, i) => [c, i]));
+    let activeCharts = profile.charts || [];
+    let shownRows = null;
+    const tooltipEl = document.getElementById("tooltip");
+    const hitTargetsByChart = new Map();
+
+    let currentTheme = "swiss-light";
+    let palette = THEMES_MAP[currentTheme]?.palette || ["#0f172a","#2563eb","#0d9488","#d97706","#dc2626","#7c3aed","#475569"];
+    let slideMode = false;
+    let slideIdx = 0;
+    const slides = Array.from(document.querySelectorAll(".section-block"));
+
+    function getCss(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function fmtNum(n) {
+      if (typeof n !== "number" || !Number.isFinite(n)) return String(n);
+      if (Math.abs(n) >= 1e6) return (n / 1e6).toFixed(1) + "M";
+      if (Math.abs(n) >= 1e3) return (n / 1e3).toFixed(1) + "k";
+      return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    }
+
+    function showTooltip(clientX, clientY, text) {
+      tooltipEl.textContent = text;
+      tooltipEl.style.opacity = "1";
+      const offset = 12;
+      const rect = tooltipEl.getBoundingClientRect();
+      let left = clientX + offset;
+      let top = clientY + offset;
+      if (left + rect.width > window.innerWidth - 8) left = clientX - rect.width - offset;
+      if (top + rect.height > window.innerHeight - 8) top = clientY - rect.height - offset;
+      tooltipEl.style.left = `${Math.max(8, left)}px`;
+      tooltipEl.style.top = `${Math.max(8, top)}px`;
+    }
+
+    function hideTooltip() {
+      tooltipEl.style.opacity = "0";
+    }
+
+    function applyTheme(themeName) {
+      const cfg = THEMES_MAP[themeName] || THEMES_MAP["swiss-light"];
+      currentTheme = themeName;
+      palette = cfg.palette;
+      const root = document.documentElement.style;
+      root.setProperty("--bg", cfg.bg);
+      root.setProperty("--surface", cfg.surface);
+      root.setProperty("--border", cfg.border);
+      root.setProperty("--text", cfg.text);
+      root.setProperty("--muted", cfg.muted);
+      root.setProperty("--accent", cfg.accent);
+      const sel = document.getElementById("theme-select");
+      if (sel && sel.value !== themeName) sel.value = themeName;
+      renderCharts();
+    }
+
+    function syncSlideUi() {
+      slides.forEach((el, idx) => {
+        el.classList.toggle("active-slide", idx === slideIdx);
+      });
+      const activeEl = slides[slideIdx];
+      document.getElementById("slide-title").textContent =
+        activeEl?.dataset.slideTitle || `Sección ${slideIdx + 1}`;
+      document.getElementById("slide-counter").textContent = `${slideIdx + 1} / ${slides.length}`;
+      renderCharts();
+    }
+
+    function setSlideMode(enabled) {
+      slideMode = enabled;
+      document.body.classList.toggle("slide-mode", slideMode);
+      const btn = document.getElementById("mode-toggle");
+      btn.classList.toggle("active", slideMode);
+      btn.textContent = slideMode ? "Salir de presentación" : "Modo presentación";
+      if (slideMode) {
+        slideIdx = 0;
+        syncSlideUi();
+      } else {
+        renderCharts();
+      }
+    }
+
+    function stepSlide(delta) {
+      if (!slideMode) return;
+      slideIdx = (slideIdx + delta + slides.length) % slides.length;
+      syncSlideUi();
+    }
+
+    function renderKpis() {
+      const el = document.getElementById("kpis");
+      const total = rowsTable.length;
+      const shown = shownRows === null ? total : shownRows;
+      el.innerHTML = (profile.kpis || []).map(k => {
+        const isRows = /^filas|^rows/i.test(k.label);
+        const value = isRows && total ? String(shown) : k.value;
+        return `
+        <div class="kpi">
+          <div class="kpi-label">${escapeHtml(k.label)}</div>
+          <div class="kpi-value">${escapeHtml(String(value))}</div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    const round2 = n => Math.round(n * 100) / 100;
+    const round1 = n => Number(n.toFixed(1));
+
+    function toNum(v) {
+      if (v === null || v === undefined || v === "") return null;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function bucketOf(iso, gran) {
+      if (typeof iso !== "string" || iso.length < 10) return null;
+      const y = Number(iso.slice(0, 4));
+      const m = Number(iso.slice(5, 7));
+      const d = Number(iso.slice(8, 10));
+      if (!y || !m || !d) return null;
+      if (gran === "month") return `${iso.slice(0, 4)}-${iso.slice(5, 7)}`;
+      if (gran === "week") {
+        const t = Date.UTC(y, m - 1, d);
+        const dow = (new Date(t).getUTCDay() + 6) % 7;
+        const thu = new Date(t + (3 - dow) * 864e5);
+        const jan1 = Date.UTC(thu.getUTCFullYear(), 0, 1);
+        const week = 1 + Math.floor((thu.getTime() - jan1) / 6.048e8);
+        return `${thu.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+      }
+      return iso.slice(0, 10);
+    }
+
+    function groupRows(rows, column, metric) {
+      const idx = colIndex[column];
+      const agg = new Map();
+      rows.forEach(r => {
+        const key = (r[idx] || "").trim();
+        if (!key) return;
+        let v = 1;
+        if (metric) {
+          const n = toNum(r[colIndex[metric]]);
+          if (n === null) return;
+          v = n;
+        }
+        agg.set(key, (agg.get(key) || 0) + v);
+      });
+      return agg;
+    }
+
+    function chartFromSource(chart, rows) {
+      const src = chart.source;
+      if (!src) return chart;
+
+      if (src.kind === "timeseries") {
+        const agg = new Map();
+        rows.forEach(r => {
+          const key = bucketOf(r[colIndex[src.column]], src.granularity);
+          if (!key) return;
+          let v = 1;
+          if (src.metric) {
+            const n = toNum(r[colIndex[src.metric]]);
+            if (n === null) return;
+            v = n;
+          }
+          agg.set(key, (agg.get(key) || 0) + v);
+        });
+        const labels = [...agg.keys()].sort();
+        return { ...chart, labels, values: labels.map(k => round2(agg.get(k))) };
+      }
+
+      if (src.kind === "category") {
+        const ranked = [...groupRows(rows, src.column, src.metric).entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, src.limit || 10);
+        return { ...chart, labels: ranked.map(e => e[0]), values: ranked.map(e => round2(e[1])) };
+      }
+
+      if (src.kind === "histogram") {
+        const bins = src.bins || 15;
+        const step = src.hi > src.lo ? (src.hi - src.lo) / bins : 1;
+        const counts = new Array(bins).fill(0);
+        rows.forEach(r => {
+          const v = toNum(r[colIndex[src.column]]);
+          if (v === null || v < src.lo || v > src.hi) return;
+          counts[Math.min(Math.floor((v - src.lo) / step), bins - 1)] += 1;
+        });
+        const labels = counts.map((_, i) => `${round1(src.lo + i * step)}–${round1(src.lo + (i + 1) * step)}`);
+        return { ...chart, labels, values: counts };
+      }
+
+      if (src.kind === "composition") {
+        const ranked = [...groupRows(rows, src.column, null).entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, src.limit || 7);
+        return { ...chart, labels: ranked.map(e => e[0]), values: ranked.map(e => e[1]) };
+      }
+
+      if (src.kind === "scatter") {
+        const pts = [];
+        rows.forEach(r => {
+          const x = toNum(r[colIndex[src.x]]);
+          const y = toNum(r[colIndex[src.y]]);
+          if (x !== null && y !== null) pts.push({ x, y });
+        });
+        const limit = src.limit || 1200;
+        const stride = pts.length > limit ? Math.floor(pts.length / limit) : 1;
+        const sampled = stride > 1 ? pts.filter((_, i) => i % stride === 0).slice(0, limit) : pts;
+        return { ...chart, points: sampled };
+      }
+
+      return chart;
+    }
+
+    function filterState() {
+      const state = {};
+      FILTER_COLS.forEach(c => {
+        const el = document.getElementById(`filter-${c}`);
+        if (el && el.value) state[c] = el.value;
+      });
+      return state;
+    }
+
+    function visibleRows() {
+      if (!rowsTable.length) return rowsTable;
+      const state = filterState();
+      const keys = Object.keys(state);
+      if (!keys.length) return rowsTable;
+      return rowsTable.filter(r => keys.every(k => (r[colIndex[k]] || "") === state[k]));
+    }
+
+    function labelOf(name) {
+      return name.replace(/_/g, " ").replace(/^./, ch => ch.toUpperCase());
+    }
+
+    function renderFilters() {
+      const host = document.getElementById("filters");
+      if (!host || !FILTER_COLS.length || !rowsTable.length) return;
+      host.innerHTML = FILTER_COLS.map(name => {
+        const idx = colIndex[name];
+        if (idx === undefined) return "";
+        const vals = [...new Set(rowsTable.map(r => r[idx]).filter(v => v))]
+          .sort((a, b) => String(a).localeCompare(String(b), "es"));
+        const opts = vals.map(v => `<option value="${escapeHtml(String(v))}">${escapeHtml(String(v))}</option>`).join("");
+        return `<label class="control-label" for="filter-${escapeHtml(name)}">${escapeHtml(labelOf(name))}</label>
+          <span class="select-wrap">
+            <select id="filter-${escapeHtml(name)}" data-filter="${escapeHtml(name)}" aria-label="Filtrar por ${escapeHtml(labelOf(name))}">
+              <option value="">Todos</option>${opts}
+            </select>
+          </span>`;
+      }).join("") + `<span class="filter-badge" id="filter-badge"></span>`;
+      host.hidden = false;
+      host.addEventListener("change", applyFilters);
+    }
+
+    function applyFilters() {
+      const rows = visibleRows();
+      shownRows = rows.length;
+      activeCharts = (profile.charts || []).map(c => chartFromSource(c, rows));
+      const badge = document.getElementById("filter-badge");
+      if (badge) {
+        const active = Object.keys(filterState()).length;
+        badge.textContent = `${rows.length.toLocaleString()} de ${rowsTable.length.toLocaleString()} registros${active ? " · filtrado" : ""}`;
+      }
+      renderKpis();
+      renderCharts();
+    }
+
+    function renderSchema() {
+      const tbody = document.getElementById("schema-body");
+      tbody.innerHTML = (profile.columns || []).map(c => {
+        const stats = [];
+        if (c.min !== undefined) stats.push(`min: ${c.min}`);
+        if (c.max !== undefined) stats.push(`max: ${c.max}`);
+        if (c.median !== undefined) stats.push(`mediana: ${c.median}`);
+        if (c.granularity) stats.push(`gran: ${c.granularity}`);
+        if (c.outliers_iqr) stats.push(`outliers: ${c.outliers_iqr}`);
+        if (!stats.length && c.top_values && c.top_values.length) {
+          stats.push(`top: ${c.top_values[0].value} (${c.top_values[0].pct}%)`);
+        }
+        return `
+          <tr>
+            <td><strong>${escapeHtml(c.name)}</strong></td>
+            <td><span class="pill">${escapeHtml(c.inferred_type)}</span></td>
+            <td>${c.null_pct}%</td>
+            <td>${c.unique_count}</td>
+            <td>${escapeHtml(stats.join(" · ") || "—")}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function prepCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(280, rect.width || 400);
+      const h = rect.height || 296;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      return { ctx, w, h };
+    }
+
+    function drawLine(ctx, w, h, chart) {
+      const pad = { top: 16, right: 32, bottom: 38, left: 56 };
+      const pw = w - pad.left - pad.right;
+      const ph = h - pad.top - pad.bottom;
+      const vals = chart.values || [];
+      if (!vals.length) return [];
+      const maxV = Math.max(...vals, 0) || 1;
+      const minV = Math.min(...vals, 0);
+      const span = (maxV - minV) || 1;
+
+      const muted = getCss("--muted");
+      const border = getCss("--border");
+      const color = palette[0];
+
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (ph * i) / 4;
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+        const labelVal = maxV - (span * i) / 4;
+        ctx.fillStyle = muted; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(fmtNum(labelVal), pad.left - 8, y + 4);
+      }
+
+      const pts = vals.map((v, i) => {
+        const x = pad.left + (vals.length === 1 ? pw / 2 : (i / (vals.length - 1)) * pw);
+        const y = pad.top + ph - ((v - minV) / span) * ph;
+        return [x, y];
+      });
+
+      ctx.beginPath();
+      pts.forEach(([x, y], idx) => idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+      ctx.lineTo(pts[pts.length - 1][0], pad.top + ph);
+      ctx.lineTo(pts[0][0], pad.top + ph);
+      ctx.closePath();
+      ctx.fillStyle = color + "24";
+      ctx.fill();
+
+      ctx.beginPath();
+      pts.forEach(([x, y], idx) => idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+
+      const targets = [];
+      pts.forEach(([x, y], i) => {
+        ctx.beginPath();
+        ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        targets.push({
+          kind: "point",
+          x, y, r: 10,
+          label: `${chart.labels[i]}: ${Number(vals[i]).toLocaleString()}`
+        });
+      });
+
+      ctx.fillStyle = muted; ctx.font = "11px sans-serif";
+      const maxTicks = Math.max(2, Math.floor(pw / 85));
+      const step = Math.max(1, Math.ceil(chart.labels.length / maxTicks));
+      chart.labels.forEach((lbl, i) => {
+        if (i % step === 0 || i === chart.labels.length - 1) {
+          const x = pts[i][0];
+          if (i === 0) ctx.textAlign = "left";
+          else if (i === chart.labels.length - 1) ctx.textAlign = "right";
+          else ctx.textAlign = "center";
+          ctx.fillText(String(lbl), x, h - 10);
+        }
+      });
+
+      return targets;
+    }
+
+    function drawBar(ctx, w, h, chart, horizontal) {
+      const vals = chart.values || [];
+      const labels = chart.labels || [];
+      if (!vals.length) return [];
+      const maxV = Math.max(...vals, 0) || 1;
+      const muted = getCss("--muted");
+      const text = getCss("--text");
+      const border = getCss("--border");
+      const targets = [];
+
+      if (!horizontal) {
+        const pad = { top: 16, right: 24, bottom: 44, left: 52 };
+        const pw = w - pad.left - pad.right;
+        const ph = h - pad.top - pad.bottom;
+        const barW = Math.max(4, (pw / vals.length) * 0.72);
+        const gap = pw / vals.length;
+
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1;
+        for (let g = 0; g <= 3; g++) {
+          const y = pad.top + (ph * g) / 3;
+          ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+          ctx.fillStyle = muted; ctx.font = "10px sans-serif"; ctx.textAlign = "right";
+          ctx.fillText(fmtNum(maxV - (maxV * g) / 3), pad.left - 6, y + 3);
+        }
+
+        const maxLabels = Math.max(2, Math.floor(pw / 75));
+        const step = Math.max(1, Math.ceil(labels.length / maxLabels));
+
+        vals.forEach((v, i) => {
+          const bh = (v / maxV) * ph;
+          const x = pad.left + i * gap + (gap - barW) / 2;
+          const y = pad.top + ph - bh;
+          ctx.fillStyle = palette[i % palette.length];
+          ctx.fillRect(x, y, barW, bh);
+
+          targets.push({
+            kind: "rect",
+            x, y, w: barW, h: bh,
+            label: `${labels[i]}: ${Number(v).toLocaleString()}`
+          });
+
+          if (i % step === 0 || i === labels.length - 1) {
+            ctx.fillStyle = muted; ctx.font = "10px sans-serif";
+            const cx = x + barW / 2;
+            if (i === 0) ctx.textAlign = "left";
+            else if (i === labels.length - 1) ctx.textAlign = "right";
+            else ctx.textAlign = "center";
+            const rawLbl = String(labels[i]);
+            const shortLbl = rawLbl.length > 13 ? rawLbl.slice(0, 12) + "…" : rawLbl;
+            ctx.fillText(shortLbl, cx, h - 12);
+          }
+        });
+      } else {
+        const pad = { top: 10, right: 24, bottom: 18, left: 115 };
+        const pw = w - pad.left - pad.right;
+        const ph = h - pad.top - pad.bottom;
+        const rowH = ph / vals.length;
+        const barH = Math.max(6, rowH * 0.65);
+
+        vals.forEach((v, i) => {
+          const bw = (v / maxV) * pw;
+          const y = pad.top + i * rowH + (rowH - barH) / 2;
+          ctx.fillStyle = palette[i % palette.length];
+          ctx.fillRect(pad.left, y, bw, barH);
+
+          targets.push({
+            kind: "rect",
+            x: pad.left, y, w: bw, h: barH,
+            label: `${labels[i]}: ${Number(v).toLocaleString()}`
+          });
+
+          ctx.fillStyle = text; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+          const rawLbl = String(labels[i]);
+          ctx.fillText(rawLbl.length > 18 ? rawLbl.slice(0, 17) + "…" : rawLbl, pad.left - 8, y + barH / 2 + 4);
+        });
+      }
+      return targets;
+    }
+
+    function drawDoughnut(ctx, w, h, chart) {
+      const vals = chart.values || [];
+      const total = vals.reduce((a, b) => a + b, 0) || 1;
+      const cx = w * 0.34;
+      const cy = h / 2;
+      const r = Math.min(cx - 16, cy - 16);
+      const innerR = r * 0.55;
+      let start = -Math.PI / 2;
+      const text = getCss("--text");
+      const targets = [];
+
+      vals.forEach((v, i) => {
+        const slice = (v / total) * Math.PI * 2;
+        const end = start + slice;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = palette[i % palette.length];
+        ctx.fill();
+
+        const pct = ((v / total) * 100).toFixed(1);
+        targets.push({
+          kind: "arc",
+          cx, cy, r, innerR, start, end,
+          label: `${chart.labels[i]}: ${Number(v).toLocaleString()} (${pct}%)`
+        });
+
+        const ly = 26 + i * 24;
+        if (ly < h - 10) {
+          ctx.fillStyle = palette[i % palette.length];
+          ctx.fillRect(w * 0.64, ly - 9, 10, 10);
+          ctx.fillStyle = text; ctx.font = "11px sans-serif"; ctx.textAlign = "left";
+          const rawLbl = String(chart.labels[i]);
+          const shortLbl = rawLbl.length > 15 ? rawLbl.slice(0, 14) + "…" : rawLbl;
+          ctx.fillText(`${shortLbl} (${pct}%)`, w * 0.64 + 16, ly);
+        }
+        start = end;
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+      ctx.fillStyle = getCss("--surface");
+      ctx.fill();
+      return targets;
+    }
+
+    function drawScatter(ctx, w, h, chart) {
+      const pts = chart.points || [];
+      if (!pts.length) return [];
+      const pad = { top: 16, right: 24, bottom: 38, left: 56 };
+      const pw = w - pad.left - pad.right;
+      const ph = h - pad.top - pad.bottom;
+      const xs = pts.map(p => p.x);
+      const ys = pts.map(p => p.y);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      const spanX = (maxX - minX) || 1;
+      const spanY = (maxY - minY) || 1;
+
+      const muted = getCss("--muted");
+      const border = getCss("--border");
+
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (ph * i) / 4;
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+        ctx.fillStyle = muted; ctx.font = "10px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(fmtNum(maxY - (spanY * i) / 4), pad.left - 8, y + 3);
+      }
+      for (let j = 0; j <= 4; j++) {
+        const x = pad.left + (pw * j) / 4;
+        ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, pad.top + ph); ctx.stroke();
+        ctx.fillStyle = muted; ctx.font = "10px sans-serif";
+        ctx.textAlign = j === 0 ? "left" : (j === 4 ? "right" : "center");
+        ctx.fillText(fmtNum(minX + (spanX * j) / 4), x, h - 10);
+      }
+
+      const targets = [];
+      ctx.fillStyle = palette[1] + "cc";
+      pts.forEach(p => {
+        const x = pad.left + ((p.x - minX) / spanX) * pw;
+        const y = pad.top + ph - ((p.y - minY) / spanY) * ph;
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        targets.push({
+          kind: "point",
+          x, y, r: 9,
+          label: `${chart.x_label || "X"}: ${p.x} · ${chart.y_label || "Y"}: ${p.y}`
+        });
+      });
+      return targets;
+    }
+
+    function attachHover(canvas, chartId) {
+      canvas.onmousemove = (ev) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = ev.clientX - rect.left;
+        const my = ev.clientY - rect.top;
+        const targets = hitTargetsByChart.get(chartId) || [];
+
+        for (let i = targets.length - 1; i >= 0; i--) {
+          const t = targets[i];
+          if (t.kind === "point") {
+            if (Math.hypot(mx - t.x, my - t.y) <= t.r) {
+              showTooltip(ev.clientX, ev.clientY, t.label);
+              return;
+            }
+          } else if (t.kind === "rect") {
+            if (mx >= t.x - 2 && mx <= t.x + t.w + 2 && my >= t.y - 2 && my <= t.y + t.h + 2) {
+              showTooltip(ev.clientX, ev.clientY, t.label);
+              return;
+            }
+          } else if (t.kind === "arc") {
+            const dx = mx - t.cx;
+            const dy = my - t.cy;
+            const dist = Math.hypot(dx, dy);
+            if (dist >= t.innerR && dist <= t.r) {
+              let angle = Math.atan2(dy, dx);
+              let normStart = t.start;
+              let normEnd = t.end;
+              while (angle < normStart) angle += Math.PI * 2;
+              if (angle >= normStart && angle <= normEnd) {
+                showTooltip(ev.clientX, ev.clientY, t.label);
+                return;
+              }
+            }
+          }
+        }
+        hideTooltip();
+      };
+      canvas.onmouseleave = hideTooltip;
+    }
+
+    function renderCharts() {
+      const charts = activeCharts;
+      const grid = document.getElementById("charts");
+      grid.innerHTML = charts.map(c => `
+        <div class="card">
+          <div class="card-title">${escapeHtml(c.title)}</div>
+          <canvas class="chart-canvas" id="canvas-${escapeHtml(c.id)}"></canvas>
+        </div>
+      `).join("");
+
+      charts.forEach(c => {
+        const canvas = document.getElementById(`canvas-${c.id}`);
+        if (!canvas) return;
+        const { ctx, w, h } = prepCanvas(canvas);
+        let targets = [];
+        if (c.type === "line") targets = drawLine(ctx, w, h, c);
+        else if (c.type === "bar") targets = drawBar(ctx, w, h, c, false);
+        else if (c.type === "horizontal_bar") targets = drawBar(ctx, w, h, c, true);
+        else if (c.type === "doughnut") targets = drawDoughnut(ctx, w, h, c);
+        else if (c.type === "scatter") targets = drawScatter(ctx, w, h, c);
+        hitTargetsByChart.set(c.id, targets);
+        attachHover(canvas, c.id);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    document.getElementById("theme-select").addEventListener("change", (e) => applyTheme(e.target.value));
+    document.getElementById("mode-toggle").addEventListener("click", () => setSlideMode(!slideMode));
+    document.getElementById("prev-slide").addEventListener("click", () => stepSlide(-1));
+    document.getElementById("next-slide").addEventListener("click", () => stepSlide(1));
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
+    document.addEventListener("keydown", (e) => {
+      if (!slideMode) return;
+      if (e.key === "ArrowRight") stepSlide(1);
+      else if (e.key === "ArrowLeft") stepSlide(-1);
+      else if (e.key === "Escape") setSlideMode(false);
+    });
+
+    renderSchema();
+    renderFilters();
+    applyTheme(currentTheme);
+    applyFilters();
+    window.addEventListener("resize", renderCharts);
+  </script>
+</body>
+</html>

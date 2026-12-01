@@ -1,0 +1,607 @@
+id_atencion,fecha_atencion,mes,genero,sede,especialidad,edad,dias_espera,copago_cop,estado_cita
+ATN-200545,2026-11-02,Noviembre,Masculino,Clínica Central,Medicina General,48,12,4500,Atendida
+ATN-200338,2026-08-06,Agosto,Femenino,Unidad Occidente,Ginecología,40,15,0,No asistió
+ATN-200485,2026-01-28,Enero,Masculino,Clínica Central,Medicina General,51,5,4500,No asistió
+ATN-200208,2026-07-04,Julio,Masculino,Sede Sur,Ginecología,52,10,14000,Atendida
+ATN-200410,2026-04-17,Abril,Masculino,Unidad Occidente,Pediatría,29,12,4500,No asistió
+ATN-200481,2026-05-29,Mayo,Masculino,Sede Sur,Medicina General,45,14,4500,Atendida
+ATN-200115,2026-07-17,Julio,Masculino,Sede Sur,Ginecología,13,19,0,Atendida
+ATN-200180,2026-03-31,Marzo,Femenino,Sede Norte,Dermatología,67,14,0,Atendida
+ATN-200575,2026-06-10,Junio,Masculino,Sede Norte,Ortopedia,20,2,0,Atendida
+ATN-200381,2026-11-10,Noviembre,Femenino,Sede Norte,Pediatría,33,13,4500,Atendida
+ATN-200502,2026-02-19,Febrero,Femenino,Sede Sur,Ginecología,58,14,14000,No asistió
+ATN-200388,2026-11-27,Noviembre,Masculino,Unidad Occidente,Dermatología,41,5,0,No asistió
+ATN-200093,2026-02-02,Febrero,Masculino,Sede Norte,Medicina General,16,6,4500,Atendida
+ATN-200055,2026-10-25,Octubre,Femenino,Sede Norte,Dermatología,23,7,15500,Atendida
+ATN-200382,2026-10-22,Octubre,Masculino,Sede Sur,Ortopedia,6,2,,Atendida
+ATN-200523,2026-08-20,Agosto,Masculino,Centro Especializado Oriente,Ortopedia,47,25,16000,No asistió
+ATN-200314,2026-06-23,Junio,Masculino,Sede Sur,Pediatría,38,10,4500,Atendida
+ATN-200268,2026-05-02,Mayo,Femenino,Sede Sur,Dermatología,53,12,0,Atendida
+ATN-200396,2026-05-26,Mayo,Femenino,Clínica Central,Medicina General,50,1,4500,Atendida
+ATN-200282,2026-06-26,Junio,Femenino,Sede Sur,Cardiología,29,5,18500,Atendida
+ATN-200441,2026-03-27,Marzo,Masculino,Clínica Central,Pediatría,1,1,4500,Atendida
+ATN-200140,2026-09-03,Septiembre,Masculino,Unidad Occidente,Medicina General,68,5,4500,Atendida
+ATN-200165,2026-11-25,Noviembre,Femenino,Centro Especializado Oriente,Ginecología,46,6,0,Atendida
+ATN-200142,2026-04-26,Abril,Masculino,Centro Especializado Oriente,Ginecología,41,7,14000,Atendida
+ATN-200589,2026-04-19,Abril,Masculino,Sede Sur,Medicina General,62,1,4500,Atendida
+ATN-200045,2026-07-21,Julio,Masculino,Clínica Central,Pediatría,24,18,4500,Atendida
+ATN-200446,2026-10-06,Octubre,Masculino,Sede Norte,Medicina General,30,5,4500,Atendida
+ATN-200599,2026-07-24,Julio,Masculino,Clínica Central,Ortopedia,11,3,0,Atendida
+ATN-200022,2026-09-25,Septiembre,Femenino,Sede Sur,Medicina General,40,9,,Cancelada
+ATN-200244,2026-01-19,Enero,Masculino,Unidad Occidente,Pediatría,32,11,4500,Atendida
+ATN-200407,2026-07-06,Julio,Femenino,Sede Sur,Cardiología,36,7,18500,Atendida
+ATN-200126,2026-09-13,Septiembre,Femenino,Sede Norte,Medicina General,53,9,4500,Atendida
+ATN-200017,2026-10-02,Octubre,Femenino,Clínica Central,Medicina General,18,23,4500,No asistió
+ATN-200367,2026-04-20,Abril,Masculino,Unidad Occidente,Cardiología,4,10,18500,Atendida
+ATN-200494,2026-02-22,Febrero,Femenino,Sede Sur,Ortopedia,63,36,16000,No asistió
+ATN-200034,2026-03-05,Marzo,Femenino,Sede Norte,Pediatría,28,1,4500,Cancelada
+ATN-200531,2026-10-17,Octubre,Masculino,Sede Norte,Medicina General,28,6,0,Atendida
+ATN-200391,2026-01-15,Enero,Femenino,Centro Especializado Oriente,Ginecología,63,6,14000,Cancelada
+ATN-200100,2026-10-15,Octubre,Masculino,Sede Sur,Cardiología,84,16,18500,Atendida
+ATN-200360,2026-11-02,Noviembre,Femenino,Sede Norte,Medicina General,52,6,0,Atendida
+ATN-200157,2026-04-17,Abril,No binario,Sede Norte,Pediatría,59,28,4500,Atendida
+ATN-200505,2026-03-22,Marzo,Femenino,Clínica Central,Medicina General,53,1,4500,No asistió
+ATN-200153,2026-06-03,Junio,Femenino,Sede Norte,Pediatría,40,7,4500,Atendida
+ATN-200348,2026-09-03,Septiembre,Femenino,Sede Norte,Cardiología,53,17,18500,Atendida
+ATN-200069,2026-09-06,Septiembre,Masculino,Sede Sur,Medicina General,65,2,0,Atendida
+ATN-200131,2026-06-19,Junio,Masculino,Sede Norte,Pediatría,59,5,0,Atendida
+ATN-200109,2026-02-22,Febrero,Femenino,Sede Sur,Ortopedia,39,10,16000,No asistió
+ATN-200453,2026-08-01,Agosto,Femenino,Sede Sur,Cardiología,41,0,18500,Atendida
+ATN-200438,2026-08-13,Agosto,Femenino,Sede Norte,Pediatría,41,0,4500,Atendida
+ATN-200042,2026-07-16,Julio,Masculino,Clínica Central,Pediatría,22,2,4500,Cancelada
+ATN-200464,2026-07-16,Julio,Femenino,Clínica Central,Cardiología,11,11,18500,Atendida
+ATN-200327,2026-01-07,Enero,Femenino,Clínica Central,Cardiología,29,2,18500,Atendida
+ATN-200553,2026-07-08,Julio,No binario,Sede Norte,Medicina General,36,5,0,Atendida
+ATN-200236,2026-02-06,Febrero,Masculino,Centro Especializado Oriente,Dermatología,66,8,15500,Atendida
+ATN-200478,2026-05-02,Mayo,Femenino,Centro Especializado Oriente,Cardiología,46,6,18500,Atendida
+ATN-200197,2026-02-08,Febrero,Masculino,Centro Especializado Oriente,Pediatría,13,43,4500,No asistió
+ATN-200500,2026-01-29,Enero,Masculino,Sede Norte,Medicina General,28,25,4500,Atendida
+ATN-200163,2026-06-14,Junio,Femenino,Unidad Occidente,Cardiología,33,2,0,No asistió
+ATN-200427,2026-03-14,Marzo,Masculino,Sede Norte,Ginecología,64,7,0,Atendida
+ATN-200238,2026-08-01,Agosto,Femenino,Sede Sur,Cardiología,46,1,0,Cancelada
+ATN-200544,2026-10-10,Octubre,Masculino,Sede Norte,Ginecología,48,0,0,Atendida
+ATN-200068,2026-01-01,Enero,Femenino,Sede Norte,Medicina General,20,9,4500,Atendida
+ATN-200030,2026-08-29,Agosto,Masculino,Sede Norte,Medicina General,45,0,4500,Atendida
+ATN-200566,2026-05-16,Mayo,No binario,Sede Norte,Medicina General,41,17,0,Atendida
+ATN-200429,2026-09-30,Septiembre,Femenino,Centro Especializado Oriente,Cardiología,78,64,18500,Atendida
+ATN-200509,2026-01-28,Enero,Femenino,Sede Norte,Medicina General,48,15,4500,Atendida
+ATN-200206,2026-04-18,Abril,Femenino,Sede Sur,Ginecología,47,6,14000,Atendida
+ATN-200195,2026-06-11,Junio,Femenino,Clínica Central,Ginecología,43,15,14000,Atendida
+ATN-200354,2026-05-21,Mayo,Femenino,Sede Sur,Medicina General,31,10,4500,Atendida
+ATN-200362,2026-11-29,Noviembre,Femenino,Unidad Occidente,Ortopedia,1,6,16000,Atendida
+ATN-200583,2026-11-01,Noviembre,Masculino,Sede Norte,Pediatría,56,12,4500,Atendida
+ATN-200384,2026-07-23,Julio,Femenino,Clínica Central,Medicina General,46,12,4500,Atendida
+ATN-200463,2026-05-26,Mayo,Femenino,Sede Norte,Ginecología,73,7,14000,Atendida
+ATN-200167,2026-07-25,Julio,Femenino,Clínica Central,Medicina General,30,3,4500,Atendida
+ATN-200000,2026-11-24,Noviembre,Masculino,Clínica Central,Medicina General,66,7,0,Atendida
+ATN-200269,2026-06-29,Junio,Femenino,Clínica Central,Pediatría,16,12,4500,No asistió
+ATN-200145,2026-09-05,Septiembre,Masculino,Sede Norte,Pediatría,21,11,4500,Atendida
+ATN-200111,2026-05-21,Mayo,Femenino,Clínica Central,Pediatría,14,0,4500,Atendida
+ATN-200036,2026-04-20,Abril,Masculino,Centro Especializado Oriente,Ortopedia,33,10,16000,Atendida
+ATN-200117,2026-02-17,Febrero,Femenino,Sede Norte,Pediatría,28,2,4500,Cancelada
+ATN-200006,2026-07-25,Julio,Femenino,Centro Especializado Oriente,Ginecología,30,5,14000,Atendida
+ATN-200319,2026-07-06,Julio,Femenino,Unidad Occidente,Medicina General,10,4,4500,Cancelada
+ATN-200484,2026-03-16,Marzo,Masculino,Unidad Occidente,Ortopedia,25,10,16000,Atendida
+ATN-200266,2026-04-25,Abril,Masculino,Sede Norte,Ortopedia,38,0,16000,Atendida
+ATN-200467,2026-09-07,Septiembre,Femenino,Sede Norte,Pediatría,59,2,0,Atendida
+ATN-200399,2026-07-20,Julio,Femenino,Clínica Central,Ginecología,41,15,14000,Atendida
+ATN-200413,2026-03-27,Marzo,Femenino,Sede Norte,Cardiología,32,7,18500,Cancelada
+ATN-200169,2026-06-09,Junio,Masculino,Centro Especializado Oriente,Pediatría,69,2,4500,Atendida
+ATN-200038,2026-04-10,Abril,Femenino,Sede Norte,Medicina General,26,18,0,No asistió
+ATN-200554,2026-10-30,Octubre,Masculino,Centro Especializado Oriente,Medicina General,33,2,4500,Atendida
+ATN-200039,2026-09-23,Septiembre,Femenino,Centro Especializado Oriente,Medicina General,4,1,4500,Atendida
+ATN-200406,2026-10-11,Octubre,Femenino,Sede Norte,Ginecología,21,13,14000,No asistió
+ATN-200218,2026-01-05,Enero,Femenino,Sede Norte,Cardiología,30,6,0,Atendida
+ATN-200225,2026-08-01,Agosto,Femenino,Unidad Occidente,Ortopedia,6,5,16000,Atendida
+ATN-200571,2026-11-27,Noviembre,Masculino,Clínica Central,Medicina General,48,60,4500,No asistió
+ATN-200228,2026-01-25,Enero,Masculino,Unidad Occidente,Medicina General,51,5,4500,Atendida
+ATN-200442,2026-10-27,Octubre,Masculino,Clínica Central,Pediatría,30,8,4500,Atendida
+ATN-200073,2026-05-03,Mayo,Femenino,Unidad Occidente,Medicina General,41,12,4500,No asistió
+ATN-200104,2026-10-31,Octubre,Masculino,Clínica Central,Pediatría,39,3,4500,Atendida
+ATN-200470,2026-09-07,Septiembre,Masculino,Sede Norte,Medicina General,26,5,4500,Atendida
+ATN-200511,2026-02-26,Febrero,Femenino,Sede Sur,Ginecología,62,4,14000,Atendida
+ATN-200405,2026-01-21,Enero,Femenino,Clínica Central,Ortopedia,7,2,16000,Atendida
+ATN-200194,2026-04-28,Abril,Masculino,Unidad Occidente,Pediatría,48,23,0,Atendida
+ATN-200233,2026-11-12,Noviembre,Masculino,Clínica Central,Medicina General,41,13,4500,Atendida
+ATN-200047,2026-11-30,Noviembre,Femenino,Clínica Central,Ginecología,49,9,0,Atendida
+ATN-200250,2026-03-08,Marzo,Femenino,Sede Norte,Ortopedia,32,3,0,Atendida
+ATN-200513,2026-05-24,Mayo,Masculino,Sede Norte,Medicina General,44,4,4500,Atendida
+ATN-200486,2026-07-14,Julio,Femenino,Clínica Central,Cardiología,27,14,18500,Atendida
+ATN-200458,2026-06-11,Junio,Femenino,Clínica Central,Ginecología,16,3,14000,Atendida
+ATN-200536,2026-10-30,Octubre,Femenino,Sede Norte,Ginecología,20,11,0,Atendida
+ATN-200562,2026-06-28,Junio,Masculino,Unidad Occidente,Cardiología,26,43,18500,Atendida
+ATN-200027,2026-03-18,Marzo,Masculino,Sede Sur,Medicina General,14,1,4500,No asistió
+ATN-200231,2026-06-25,Junio,No binario,Sede Norte,Medicina General,40,1,0,Atendida
+ATN-200459,2026-08-16,Agosto,Masculino,Centro Especializado Oriente,Medicina General,67,4,4500,No asistió
+ATN-200168,2026-06-04,Junio,Masculino,Clínica Central,Pediatría,43,6,4500,Atendida
+ATN-200561,2026-05-15,Mayo,Masculino,Sede Sur,Pediatría,42,34,0,Atendida
+ATN-200065,2026-10-22,Octubre,Femenino,Unidad Occidente,Ginecología,41,8,14000,Atendida
+ATN-200358,2026-01-29,Enero,Masculino,Sede Norte,Pediatría,68,19,4500,No asistió
+ATN-200122,2026-11-25,Noviembre,Femenino,Centro Especializado Oriente,Ortopedia,31,1,16000,Atendida
+ATN-200559,2026-08-19,Agosto,Femenino,Sede Norte,Medicina General,19,7,4500,Atendida
+ATN-200091,2026-10-28,Octubre,Masculino,Sede Norte,Medicina General,46,62,4500,Cancelada
+ATN-200541,2026-09-29,Septiembre,Femenino,Clínica Central,Cardiología,50,13,18500,Atendida
+ATN-200351,2026-02-16,Febrero,Femenino,Sede Sur,Ginecología,56,15,14000,Atendida
+ATN-200064,2026-08-13,Agosto,Masculino,Sede Sur,Dermatología,19,48,15500,No asistió
+ATN-200492,2026-06-15,Junio,Masculino,Clínica Central,Medicina General,1,3,0,Atendida
+ATN-200202,2026-03-16,Marzo,Femenino,Sede Norte,Pediatría,54,3,0,Atendida
+ATN-200408,2026-11-10,Noviembre,Femenino,Sede Norte,Medicina General,38,25,0,Atendida
+ATN-200379,2026-03-07,Marzo,Masculino,Sede Norte,Cardiología,34,6,0,Atendida
+ATN-200288,2026-07-17,Julio,Masculino,Unidad Occidente,Medicina General,43,2,4500,Atendida
+ATN-200400,2026-08-15,Agosto,No binario,Clínica Central,Ortopedia,64,2,16000,Cancelada
+ATN-200143,2026-03-28,Marzo,Masculino,Clínica Central,Cardiología,68,21,0,Cancelada
+ATN-200127,2026-07-04,Julio,Femenino,Sede Norte,Dermatología,57,7,15500,Atendida
+ATN-200392,2026-10-04,Octubre,Masculino,Sede Sur,Cardiología,20,9,18500,Atendida
+ATN-200101,2026-06-23,Junio,Femenino,Clínica Central,Cardiología,48,1,0,Cancelada
+ATN-200256,2026-08-25,Agosto,Masculino,Sede Norte,Ortopedia,22,5,16000,Cancelada
+ATN-200490,2026-11-01,Noviembre,Masculino,Centro Especializado Oriente,Cardiología,38,17,18500,No asistió
+ATN-200134,2026-01-30,Enero,Masculino,Sede Norte,Ortopedia,21,1,0,Atendida
+ATN-200094,2026-09-24,Septiembre,Masculino,Clínica Central,Dermatología,52,1,15500,Atendida
+ATN-200019,2026-05-16,Mayo,Masculino,Clínica Central,Ortopedia,60,12,16000,Atendida
+ATN-200570,2026-08-25,Agosto,Femenino,Sede Sur,Medicina General,26,16,4500,Atendida
+ATN-200210,2026-10-22,Octubre,Femenino,Sede Norte,Cardiología,37,55,18500,Atendida
+ATN-200121,2026-08-14,Agosto,Femenino,Sede Norte,Cardiología,90,31,0,No asistió
+ATN-200033,2026-10-03,Octubre,Masculino,Sede Sur,Medicina General,62,5,4500,Cancelada
+ATN-200306,2026-05-25,Mayo,Femenino,Clínica Central,Medicina General,39,2,0,Atendida
+ATN-200188,2026-06-30,Junio,Masculino,Sede Norte,Ginecología,15,62,14000,Atendida
+ATN-200280,2026-02-04,Febrero,Femenino,Sede Sur,Ginecología,1,0,14000,Atendida
+ATN-200020,2026-10-24,Octubre,Femenino,Sede Norte,Medicina General,1,7,4500,Atendida
+ATN-200355,2026-09-22,Septiembre,Masculino,Sede Norte,Ortopedia,26,63,0,Atendida
+ATN-200192,2026-07-27,Julio,Femenino,Sede Sur,Medicina General,45,43,4500,Atendida
+ATN-200245,2026-01-27,Enero,Masculino,Centro Especializado Oriente,Dermatología,59,1,15500,Atendida
+ATN-200415,2026-08-20,Agosto,Femenino,Sede Sur,Dermatología,54,8,15500,Cancelada
+ATN-200579,2026-05-11,Mayo,Masculino,Unidad Occidente,Medicina General,24,18,4500,Atendida
+ATN-200596,2026-01-03,Enero,Masculino,Sede Norte,Medicina General,44,56,0,Cancelada
+ATN-200049,2026-07-12,Julio,Masculino,Clínica Central,Ortopedia,32,9,16000,No asistió
+ATN-200591,2026-06-23,Junio,Femenino,Sede Norte,Cardiología,32,1,0,Atendida
+ATN-200340,2026-08-10,Agosto,Femenino,Clínica Central,Medicina General,40,12,4500,No asistió
+ATN-200552,2026-08-22,Agosto,Femenino,Centro Especializado Oriente,Pediatría,26,17,4500,Atendida
+ATN-200538,2026-11-22,Noviembre,Masculino,Centro Especializado Oriente,Pediatría,12,3,4500,Atendida
+ATN-200063,2026-10-06,Octubre,Femenino,Clínica Central,Medicina General,1,1,4500,Atendida
+ATN-200352,2026-04-02,Abril,Masculino,Unidad Occidente,Medicina General,36,0,4500,Atendida
+ATN-200504,2026-03-03,Marzo,Masculino,Clínica Central,Pediatría,48,8,4500,No asistió
+ATN-200286,2026-05-08,Mayo,Femenino,Sede Norte,Medicina General,27,5,4500,Atendida
+ATN-200491,2026-04-05,Abril,Femenino,Centro Especializado Oriente,Cardiología,32,23,18500,Atendida
+ATN-200368,2026-03-16,Marzo,Masculino,Clínica Central,Medicina General,23,12,4500,Atendida
+ATN-200520,2026-01-29,Enero,Masculino,Sede Norte,Medicina General,25,0,4500,Atendida
+ATN-200449,2026-01-19,Enero,Femenino,Sede Norte,Pediatría,16,1,4500,Atendida
+ATN-200451,2026-05-28,Mayo,Masculino,Clínica Central,Cardiología,50,9,18500,Atendida
+ATN-200573,2026-01-11,Enero,Masculino,Sede Norte,Medicina General,47,1,4500,No asistió
+ATN-200292,2026-11-30,Noviembre,Femenino,Unidad Occidente,Ginecología,53,8,14000,Atendida
+ATN-200203,2026-06-05,Junio,Femenino,Unidad Occidente,Pediatría,48,18,4500,Atendida
+ATN-200476,2026-01-09,Enero,Masculino,Sede Sur,Dermatología,48,15,15500,No asistió
+ATN-200529,2026-05-14,Mayo,Femenino,Sede Sur,Cardiología,15,34,18500,Atendida
+ATN-200317,2026-09-12,Septiembre,Femenino,Sede Norte,Medicina General,62,7,4500,No asistió
+ATN-200086,2026-07-10,Julio,Femenino,Clínica Central,Ginecología,2,2,14000,No asistió
+ATN-200284,2026-04-27,Abril,Masculino,Sede Norte,Ginecología,39,9,14000,Atendida
+ATN-200001,2026-11-05,Noviembre,Femenino,Sede Sur,Cardiología,60,2,0,Atendida
+ATN-200448,2026-01-26,Enero,No binario,Clínica Central,Medicina General,25,8,4500,Cancelada
+ATN-200076,2026-01-19,Enero,Femenino,Sede Sur,Medicina General,42,34,0,No asistió
+ATN-200298,2026-03-15,Marzo,Masculino,Unidad Occidente,Pediatría,33,43,4500,Atendida
+ATN-200506,2026-09-01,Septiembre,Femenino,Sede Sur,Cardiología,3,40,18500,No asistió
+ATN-200375,2026-05-15,Mayo,Femenino,Sede Sur,Ginecología,70,1,14000,Atendida
+ATN-200012,2026-02-13,Febrero,Masculino,Centro Especializado Oriente,Cardiología,61,26,18500,Atendida
+ATN-200272,2026-09-05,Septiembre,Femenino,Sede Sur,Cardiología,35,4,18500,Atendida
+ATN-200090,2026-08-21,Agosto,Femenino,Sede Sur,Dermatología,57,40,15500,Atendida
+ATN-200569,2026-08-28,Agosto,Masculino,Unidad Occidente,Ginecología,44,21,0,No asistió
+ATN-200517,2026-03-09,Marzo,Femenino,Centro Especializado Oriente,Medicina General,14,10,4500,Atendida
+ATN-200196,2026-07-19,Julio,Femenino,Sede Norte,Ortopedia,48,1,0,Atendida
+ATN-200590,2026-01-24,Enero,Femenino,Sede Norte,Dermatología,36,20,0,Atendida
+ATN-200276,2026-05-18,Mayo,Femenino,Sede Sur,Medicina General,24,5,0,Atendida
+ATN-200187,2026-05-06,Mayo,Masculino,Sede Sur,Medicina General,33,16,4500,No asistió
+ATN-200028,2026-07-03,Julio,Femenino,Clínica Central,Ortopedia,55,9,16000,Cancelada
+ATN-200129,2026-11-26,Noviembre,Masculino,Sede Norte,Ortopedia,34,9,16000,Atendida
+ATN-200530,2026-06-13,Junio,Masculino,Sede Sur,Pediatría,31,20,4500,No asistió
+ATN-200217,2026-09-07,Septiembre,Masculino,Sede Sur,Dermatología,53,7,15500,Atendida
+ATN-200411,2026-11-12,Noviembre,Femenino,Clínica Central,Medicina General,27,26,4500,Atendida
+ATN-200386,2026-07-01,Julio,Femenino,Unidad Occidente,Pediatría,64,6,4500,No asistió
+ATN-200373,2026-10-03,Octubre,Masculino,Sede Sur,Dermatología,41,7,15500,No asistió
+ATN-200311,2026-03-27,Marzo,Masculino,Clínica Central,Dermatología,54,2,15500,Atendida
+ATN-200290,2026-05-21,Mayo,Femenino,Sede Norte,Medicina General,13,16,4500,Atendida
+ATN-200007,2026-10-15,Octubre,Masculino,Sede Norte,Cardiología,66,4,18500,Atendida
+ATN-200273,2026-10-04,Octubre,Femenino,Clínica Central,Medicina General,44,8,4500,Atendida
+ATN-200040,2026-08-15,Agosto,Masculino,Sede Norte,Ginecología,2,12,14000,Atendida
+ATN-200162,2026-08-30,Agosto,Masculino,Clínica Central,Cardiología,59,25,0,Atendida
+ATN-200193,2026-09-01,Septiembre,Femenino,Clínica Central,Pediatría,34,5,4500,Atendida
+ATN-200294,2026-10-01,Octubre,Femenino,Centro Especializado Oriente,Pediatría,37,10,4500,Atendida
+ATN-200387,2026-08-04,Agosto,Masculino,Unidad Occidente,Medicina General,53,2,4500,Atendida
+ATN-200079,2026-10-07,Octubre,Femenino,Sede Norte,Cardiología,41,9,18500,Atendida
+ATN-200141,2026-11-24,Noviembre,Masculino,Clínica Central,Pediatría,36,18,4500,Atendida
+ATN-200572,2026-08-12,Agosto,Masculino,Clínica Central,Medicina General,74,3,0,Atendida
+ATN-200337,2026-09-21,Septiembre,Femenino,Centro Especializado Oriente,Ortopedia,24,7,16000,Atendida
+ATN-200326,2026-11-23,Noviembre,Femenino,Sede Norte,Pediatría,16,5,4500,No asistió
+ATN-200072,2026-05-17,Mayo,Femenino,Clínica Central,Cardiología,63,1,18500,Atendida
+ATN-200512,2026-03-16,Marzo,Masculino,Clínica Central,Pediatría,29,4,0,Atendida
+ATN-200412,2026-04-08,Abril,Masculino,Sede Sur,Dermatología,18,12,15500,Atendida
+ATN-200398,2026-03-19,Marzo,Femenino,Sede Norte,Ortopedia,23,37,16000,No asistió
+ATN-200533,2026-07-21,Julio,Femenino,Sede Sur,Dermatología,36,22,15500,Atendida
+ATN-200289,2026-01-05,Enero,Femenino,Clínica Central,Ortopedia,54,2,16000,Cancelada
+ATN-200277,2026-09-25,Septiembre,Femenino,Unidad Occidente,Pediatría,11,19,4500,Atendida
+ATN-200099,2026-09-17,Septiembre,Masculino,Clínica Central,Medicina General,34,17,4500,No asistió
+ATN-200380,2026-09-23,Septiembre,Masculino,Clínica Central,Medicina General,26,9,4500,Atendida
+ATN-200558,2026-04-14,Abril,Femenino,Sede Norte,Cardiología,50,0,18500,Cancelada
+ATN-200556,2026-09-19,Septiembre,Masculino,Clínica Central,Medicina General,14,1,0,Atendida
+ATN-200540,2026-05-13,Mayo,Femenino,Sede Norte,Ginecología,48,3,14000,Cancelada
+ATN-200261,2026-10-22,Octubre,Masculino,Sede Norte,Ginecología,55,17,14000,No asistió
+ATN-200497,2026-07-07,Julio,Masculino,Clínica Central,Pediatría,28,13,0,Atendida
+ATN-200198,2026-10-11,Octubre,Femenino,Sede Sur,Cardiología,64,14,0,Atendida
+ATN-200243,2026-03-01,Marzo,Femenino,Clínica Central,Ginecología,51,3,0,Atendida
+ATN-200279,2026-01-22,Enero,No binario,Sede Norte,Dermatología,78,9,15500,Atendida
+ATN-200461,2026-02-22,Febrero,Masculino,Sede Norte,Cardiología,19,3,0,Atendida
+ATN-200207,2026-07-13,Julio,No binario,Sede Norte,Pediatría,22,6,4500,Atendida
+ATN-200393,2026-08-15,Agosto,Femenino,Clínica Central,Medicina General,32,7,4500,Atendida
+ATN-200508,2026-04-23,Abril,Masculino,Clínica Central,Medicina General,49,17,0,Atendida
+ATN-200178,2026-05-06,Mayo,Femenino,Clínica Central,Medicina General,45,6,4500,No asistió
+ATN-200113,2026-08-19,Agosto,Masculino,Sede Norte,Ortopedia,2,6,16000,Atendida
+ATN-200166,2026-05-12,Mayo,Femenino,Sede Norte,Medicina General,35,8,4500,Atendida
+ATN-200584,2026-04-12,Abril,Femenino,Sede Norte,Pediatría,54,52,4500,No asistió
+ATN-200333,2026-11-17,Noviembre,Masculino,Sede Norte,Cardiología,58,4,0,Atendida
+ATN-200159,2026-06-28,Junio,Masculino,Sede Sur,Medicina General,91,8,4500,No asistió
+ATN-200139,2026-05-02,Mayo,Femenino,Sede Sur,Pediatría,52,15,0,No asistió
+ATN-200586,2026-03-02,Marzo,Femenino,Unidad Occidente,Dermatología,51,2,15500,Cancelada
+ATN-200323,2026-03-07,Marzo,Masculino,Sede Sur,Medicina General,27,19,4500,No asistió
+ATN-200164,2026-07-23,Julio,Femenino,Unidad Occidente,Ginecología,40,3,14000,Cancelada
+ATN-200342,2026-03-11,Marzo,Masculino,Unidad Occidente,Medicina General,30,20,4500,No asistió
+ATN-200303,2026-10-29,Octubre,Femenino,Sede Sur,Ortopedia,27,4,16000,No asistió
+ATN-200179,2026-06-14,Junio,Masculino,Centro Especializado Oriente,Cardiología,36,5,18500,Atendida
+ATN-200037,2026-06-08,Junio,Femenino,Clínica Central,Medicina General,28,6,4500,Atendida
+ATN-200235,2026-09-18,Septiembre,Femenino,Sede Sur,Ortopedia,26,14,16000,Atendida
+ATN-200156,2026-04-08,Abril,Femenino,Clínica Central,Ortopedia,13,23,0,No asistió
+ATN-200135,2026-11-27,Noviembre,Femenino,Sede Sur,Cardiología,1,10,18500,Atendida
+ATN-200469,2026-10-30,Octubre,No binario,Sede Sur,Pediatría,52,11,4500,Atendida
+ATN-200071,2026-07-16,Julio,Masculino,Unidad Occidente,Medicina General,19,1,4500,No asistió
+ATN-200281,2026-03-18,Marzo,Masculino,Unidad Occidente,Dermatología,36,23,15500,Atendida
+ATN-200002,2026-08-05,Agosto,Femenino,Centro Especializado Oriente,Medicina General,48,17,4500,No asistió
+ATN-200372,2026-05-22,Mayo,Masculino,Sede Norte,Pediatría,53,6,4500,Atendida
+ATN-200232,2026-06-03,Junio,Masculino,Unidad Occidente,Medicina General,52,55,4500,Atendida
+ATN-200160,2026-03-16,Marzo,Femenino,Sede Sur,Pediatría,27,6,4500,Atendida
+ATN-200389,2026-05-09,Mayo,Masculino,Clínica Central,Medicina General,18,1,4500,No asistió
+ATN-200267,2026-10-18,Octubre,Masculino,Centro Especializado Oriente,Dermatología,52,2,0,Cancelada
+ATN-200214,2026-04-20,Abril,Masculino,Unidad Occidente,Medicina General,72,2,4500,Atendida
+ATN-200151,2026-11-09,Noviembre,Masculino,Sede Norte,Ortopedia,64,4,0,No asistió
+ATN-200029,2026-01-13,Enero,Masculino,Unidad Occidente,Pediatría,28,10,0,Atendida
+ATN-200134,2026-01-30,Enero,Masculino,Sede Norte,Ortopedia,21,1,0,Atendida
+ATN-200443,2026-03-25,Marzo,Femenino,Clínica Central,Pediatría,45,4,4500,Atendida
+ATN-200201,2026-02-13,Febrero,Femenino,Centro Especializado Oriente,Medicina General,48,7,4500,Atendida
+ATN-200430,2026-03-22,Marzo,Masculino,Sede Norte,Medicina General,94,3,4500,Atendida
+ATN-200222,2026-10-29,Octubre,Masculino,Sede Sur,Pediatría,16,15,4500,Atendida
+ATN-200084,2026-06-01,Junio,Femenino,Clínica Central,Dermatología,72,18,15500,Cancelada
+ATN-200205,2026-05-05,Mayo,Femenino,Unidad Occidente,Pediatría,86,24,0,Cancelada
+ATN-200425,2026-07-11,Julio,Masculino,Clínica Central,Ortopedia,2,3,16000,Atendida
+ATN-200317,2026-09-12,Septiembre,Femenino,Sede Norte,Medicina General,62,7,4500,No asistió
+ATN-200293,2026-06-01,Junio,Femenino,Sede Norte,Medicina General,9,11,4500,Atendida
+ATN-200035,2026-11-12,Noviembre,Femenino,Unidad Occidente,Medicina General,50,2,4500,Atendida
+ATN-200278,2026-09-15,Septiembre,Femenino,Sede Sur,Dermatología,69,5,0,Atendida
+ATN-200527,2026-06-06,Junio,Femenino,Sede Norte,Dermatología,64,13,15500,Atendida
+ATN-200519,2026-01-17,Enero,Masculino,Sede Sur,Cardiología,22,8,18500,Atendida
+ATN-200324,2026-05-31,Mayo,Femenino,Sede Norte,Ortopedia,41,11,16000,No asistió
+ATN-200015,2026-09-06,Septiembre,Femenino,Centro Especializado Oriente,Cardiología,53,6,0,No asistió
+ATN-200315,2026-11-10,Noviembre,Masculino,Clínica Central,Ginecología,19,17,14000,Atendida
+ATN-200264,2026-06-15,Junio,Femenino,Sede Sur,Medicina General,59,4,4500,Atendida
+ATN-200328,2026-02-01,Febrero,Femenino,Unidad Occidente,Medicina General,44,18,4500,No asistió
+ATN-200209,2026-11-28,Noviembre,Masculino,Centro Especializado Oriente,Pediatría,50,0,4500,Atendida
+ATN-200211,2026-03-14,Marzo,Femenino,Unidad Occidente,Cardiología,31,4,18500,No asistió
+ATN-200219,2026-04-23,Abril,Femenino,Sede Norte,Medicina General,25,6,4500,No asistió
+ATN-200577,2026-03-16,Marzo,Masculino,Unidad Occidente,Medicina General,32,31,4500,No asistió
+ATN-200345,2026-10-09,Octubre,Femenino,Clínica Central,Medicina General,65,1,4500,Atendida
+ATN-200215,2026-06-10,Junio,Masculino,Sede Sur,Pediatría,64,17,4500,No asistió
+ATN-200581,2026-03-24,Marzo,Femenino,Sede Norte,Cardiología,33,15,0,Atendida
+ATN-200385,2026-06-26,Junio,Femenino,Unidad Occidente,Dermatología,34,2,0,Atendida
+ATN-200468,2026-02-24,Febrero,Masculino,Unidad Occidente,Cardiología,25,9,18500,Cancelada
+ATN-200383,2026-08-04,Agosto,No binario,Unidad Occidente,Pediatría,28,11,4500,Atendida
+ATN-200301,2026-02-22,Febrero,Masculino,Clínica Central,Ginecología,40,3,14000,No asistió
+ATN-200593,2026-03-19,Marzo,Masculino,Sede Sur,Pediatría,20,2,4500,Atendida
+ATN-200335,2026-11-29,Noviembre,Masculino,Sede Norte,Ginecología,58,9,14000,Cancelada
+ATN-200043,2026-10-22,Octubre,Femenino,Sede Norte,Ortopedia,36,17,16000,Atendida
+ATN-200087,2026-07-29,Julio,Femenino,Clínica Central,Dermatología,25,1,15500,Atendida
+ATN-200258,2026-04-13,Abril,Masculino,Clínica Central,Dermatología,37,4,15500,Atendida
+ATN-200146,2026-03-15,Marzo,Masculino,Sede Sur,Ginecología,51,4,14000,Atendida
+ATN-200339,2026-01-20,Enero,Femenino,Unidad Occidente,Cardiología,21,8,18500,Atendida
+ATN-200419,2026-06-21,Junio,Masculino,Sede Norte,Ginecología,22,18,,No asistió
+ATN-200125,2026-11-08,Noviembre,Femenino,Clínica Central,Medicina General,64,0,4500,Atendida
+ATN-200003,2026-07-13,Julio,Femenino,Sede Sur,Ginecología,46,4,14000,Atendida
+ATN-200395,2026-11-27,Noviembre,Femenino,Clínica Central,Pediatría,18,2,4500,Cancelada
+ATN-200329,2026-05-02,Mayo,Masculino,Sede Sur,Ortopedia,33,0,16000,Atendida
+ATN-200466,2026-08-27,Agosto,Masculino,Clínica Central,Ginecología,40,2,14000,Atendida
+ATN-200062,2026-01-17,Enero,Masculino,Sede Sur,Pediatría,24,14,4500,Atendida
+ATN-200070,2026-02-28,Febrero,Femenino,Unidad Occidente,Pediatría,36,3,4500,Cancelada
+ATN-200171,2026-07-05,Julio,Masculino,Clínica Central,Cardiología,30,6,18500,Atendida
+ATN-200546,2026-06-07,Junio,Femenino,Clínica Central,Ortopedia,43,13,0,Atendida
+ATN-200477,2026-11-16,Noviembre,Femenino,Sede Sur,Pediatría,49,4,4500,Atendida
+ATN-200050,2026-03-03,Marzo,Masculino,Clínica Central,Cardiología,37,48,0,No asistió
+ATN-200255,2026-02-08,Febrero,Femenino,Centro Especializado Oriente,Pediatría,59,1,4500,No asistió
+ATN-200493,2026-04-13,Abril,Femenino,Sede Norte,Medicina General,82,13,4500,Atendida
+ATN-200226,2026-09-07,Septiembre,Femenino,Unidad Occidente,Ortopedia,38,10,16000,Atendida
+ATN-200149,2026-01-25,Enero,Femenino,Unidad Occidente,Cardiología,26,6,18500,No asistió
+ATN-200390,2026-07-23,Julio,No binario,Clínica Central,Cardiología,79,4,18500,No asistió
+ATN-200185,2026-06-07,Junio,Femenino,Sede Norte,Medicina General,23,36,4500,No asistió
+ATN-200105,2026-01-04,Enero,Femenino,Clínica Central,Cardiología,40,2,18500,Atendida
+ATN-200060,2026-11-13,Noviembre,Femenino,Sede Norte,Pediatría,78,3,4500,Atendida
+ATN-200578,2026-05-03,Mayo,Femenino,Sede Sur,Ortopedia,65,7,0,Atendida
+ATN-200421,2026-11-01,Noviembre,Femenino,Sede Norte,Ortopedia,59,1,16000,Atendida
+ATN-200401,2026-10-09,Octubre,Femenino,Sede Sur,Medicina General,57,20,0,Atendida
+ATN-200021,2026-02-04,Febrero,Femenino,Clínica Central,Ginecología,47,3,14000,Atendida
+ATN-200343,2026-01-06,Enero,Femenino,Clínica Central,Medicina General,29,8,4500,Cancelada
+ATN-200457,2026-01-16,Enero,Femenino,Sede Norte,Medicina General,69,8,4500,Atendida
+ATN-200325,2026-04-13,Abril,Masculino,Sede Sur,Dermatología,25,1,0,Cancelada
+ATN-200312,2026-04-03,Abril,Masculino,Sede Sur,Ginecología,63,20,14000,Atendida
+ATN-200054,2026-05-04,Mayo,Femenino,Unidad Occidente,Ortopedia,28,14,16000,Atendida
+ATN-200056,2026-04-09,Abril,Masculino,Centro Especializado Oriente,Ortopedia,52,3,16000,No asistió
+ATN-200234,2026-03-13,Marzo,Masculino,Clínica Central,Cardiología,38,62,18500,No asistió
+ATN-200403,2026-05-08,Mayo,Femenino,Sede Sur,Dermatología,91,52,15500,Atendida
+ATN-200025,2026-10-11,Octubre,Femenino,Clínica Central,Pediatría,26,10,4500,Atendida
+ATN-200053,2026-04-04,Abril,Femenino,Clínica Central,Medicina General,31,8,4500,Atendida
+ATN-200551,2026-03-05,Marzo,Femenino,Sede Norte,Pediatría,57,3,4500,Atendida
+ATN-200263,2026-02-16,Febrero,Masculino,Clínica Central,Pediatría,36,4,4500,No asistió
+ATN-200077,2026-06-03,Junio,Femenino,Unidad Occidente,Medicina General,49,4,4500,Atendida
+ATN-200136,2026-09-29,Septiembre,Femenino,Clínica Central,Dermatología,53,7,15500,Atendida
+ATN-200361,2026-11-11,Noviembre,Masculino,Sede Norte,Ortopedia,77,1,,Cancelada
+ATN-200023,2026-02-21,Febrero,Femenino,Clínica Central,Dermatología,51,19,0,Atendida
+ATN-200181,2026-10-03,Octubre,Masculino,Sede Norte,Ortopedia,31,15,16000,Atendida
+ATN-200174,2026-08-30,Agosto,Femenino,Unidad Occidente,Ortopedia,68,5,16000,Atendida
+ATN-200132,2026-09-23,Septiembre,Femenino,Sede Norte,Pediatría,53,3,4500,Atendida
+ATN-200455,2026-01-19,Enero,Femenino,Sede Sur,Ginecología,56,7,14000,No asistió
+ATN-200114,2026-09-25,Septiembre,Femenino,Centro Especializado Oriente,Pediatría,45,0,4500,Atendida
+ATN-200287,2026-08-17,Agosto,Masculino,Sede Sur,Pediatría,57,2,4500,Atendida
+ATN-200061,2026-04-17,Abril,Femenino,Clínica Central,Medicina General,1,7,4500,Atendida
+ATN-200549,2026-10-19,Octubre,Masculino,Unidad Occidente,Cardiología,24,11,,Atendida
+ATN-200316,2026-05-23,Mayo,Femenino,Sede Sur,Pediatría,43,15,4500,No asistió
+ATN-200058,2026-09-09,Septiembre,Femenino,Clínica Central,Pediatría,14,3,0,Atendida
+ATN-200220,2026-02-28,Febrero,Femenino,Centro Especializado Oriente,Cardiología,42,5,18500,Atendida
+ATN-200172,2026-03-01,Marzo,Masculino,Sede Norte,Ginecología,35,1,14000,Atendida
+ATN-200423,2026-05-07,Mayo,Femenino,Sede Norte,Ortopedia,59,8,16000,Atendida
+ATN-200550,2026-09-01,Septiembre,Masculino,Sede Norte,Dermatología,48,4,0,Atendida
+ATN-200257,2026-03-18,Marzo,Masculino,Clínica Central,Medicina General,41,5,4500,Atendida
+ATN-200514,2026-10-23,Octubre,Masculino,Clínica Central,Ginecología,1,8,14000,Atendida
+ATN-200598,2026-10-19,Octubre,Masculino,Unidad Occidente,Medicina General,50,7,4500,Atendida
+ATN-200346,2026-05-01,Mayo,Masculino,Centro Especializado Oriente,Medicina General,16,3,4500,Atendida
+ATN-200182,2026-03-10,Marzo,Femenino,Sede Norte,Medicina General,24,7,4500,Atendida
+ATN-200133,2026-08-07,Agosto,Femenino,Sede Norte,Ortopedia,41,22,16000,Atendida
+ATN-200547,2026-09-20,Septiembre,Femenino,Centro Especializado Oriente,Medicina General,34,38,4500,No asistió
+ATN-200428,2026-05-19,Mayo,Masculino,Clínica Central,Pediatría,36,10,4500,Atendida
+ATN-200024,2026-06-04,Junio,No binario,Sede Sur,Medicina General,48,10,0,Atendida
+ATN-200285,2026-01-29,Enero,Femenino,Sede Norte,Pediatría,61,1,0,No asistió
+ATN-200367,2026-04-20,Abril,Masculino,Unidad Occidente,Cardiología,4,10,18500,Atendida
+ATN-200120,2026-08-16,Agosto,Masculino,Unidad Occidente,Medicina General,44,14,4500,Atendida
+ATN-200155,2026-10-26,Octubre,Femenino,Sede Sur,Ortopedia,45,4,16000,Atendida
+ATN-200252,2026-03-03,Marzo,Masculino,Sede Norte,Ortopedia,30,17,16000,No asistió
+ATN-200452,2026-09-12,Septiembre,Femenino,Sede Sur,Ortopedia,42,0,16000,Atendida
+ATN-200051,2026-08-24,Agosto,Femenino,Sede Sur,Dermatología,35,3,15500,Atendida
+ATN-200251,2026-10-27,Octubre,Femenino,Sede Norte,Medicina General,11,1,4500,Atendida
+ATN-200518,2026-08-21,Agosto,Femenino,Sede Sur,Medicina General,59,55,4500,Atendida
+ATN-200532,2026-08-17,Agosto,Femenino,Sede Sur,Medicina General,8,13,4500,Atendida
+ATN-200102,2026-07-12,Julio,Femenino,Sede Norte,Ortopedia,45,1,16000,Atendida
+ATN-200088,2026-10-04,Octubre,Masculino,Clínica Central,Pediatría,59,5,4500,Atendida
+ATN-200066,2026-05-23,Mayo,Masculino,Sede Sur,Pediatría,56,4,4500,No asistió
+ATN-200247,2026-10-07,Octubre,Femenino,Clínica Central,Pediatría,27,2,4500,No asistió
+ATN-200341,2026-05-29,Mayo,Femenino,Clínica Central,Ortopedia,34,5,16000,Atendida
+ATN-200560,2026-03-10,Marzo,Femenino,Unidad Occidente,Cardiología,17,7,0,Atendida
+ATN-200353,2026-04-16,Abril,Masculino,Sede Norte,Ginecología,1,55,14000,Atendida
+ATN-200144,2026-02-11,Febrero,Masculino,Sede Sur,Cardiología,43,9,18500,Atendida
+ATN-200106,2026-01-22,Enero,Femenino,Clínica Central,Medicina General,24,9,4500,Atendida
+ATN-200416,2026-04-24,Abril,Femenino,Unidad Occidente,Dermatología,60,6,0,Atendida
+ATN-200409,2026-01-17,Enero,Masculino,Sede Sur,Cardiología,36,11,18500,Atendida
+ATN-200472,2026-03-18,Marzo,Femenino,Sede Sur,Pediatría,52,3,4500,Atendida
+ATN-200184,2026-03-02,Marzo,Masculino,Centro Especializado Oriente,Ortopedia,36,2,16000,Atendida
+ATN-200376,2026-05-18,Mayo,Masculino,Centro Especializado Oriente,Medicina General,40,2,4500,Atendida
+ATN-200334,2026-03-23,Marzo,Femenino,Clínica Central,Medicina General,45,4,4500,No asistió
+ATN-200344,2026-06-26,Junio,Masculino,Unidad Occidente,Medicina General,52,3,4500,Atendida
+ATN-200420,2026-11-20,Noviembre,Femenino,Clínica Central,Cardiología,54,2,18500,Atendida
+ATN-200199,2026-11-21,Noviembre,Femenino,Sede Norte,Medicina General,55,26,0,No asistió
+ATN-200364,2026-01-04,Enero,Femenino,Clínica Central,Cardiología,35,4,18500,Atendida
+ATN-200370,2026-11-03,Noviembre,Masculino,Sede Sur,Cardiología,23,33,18500,Atendida
+ATN-200582,2026-11-25,Noviembre,Femenino,Sede Sur,Medicina General,46,8,4500,Atendida
+ATN-200067,2026-05-28,Mayo,Femenino,Unidad Occidente,Medicina General,51,1,4500,Atendida
+ATN-200239,2026-10-28,Octubre,Masculino,Sede Sur,Medicina General,48,11,0,No asistió
+ATN-200336,2026-02-28,Febrero,Femenino,Clínica Central,Ginecología,49,15,14000,Atendida
+ATN-200366,2026-09-05,Septiembre,Femenino,Sede Norte,Ortopedia,38,10,16000,Atendida
+ATN-200308,2026-09-19,Septiembre,Masculino,Centro Especializado Oriente,Cardiología,1,3,18500,No asistió
+ATN-200173,2026-06-07,Junio,Femenino,Unidad Occidente,Ortopedia,43,8,0,Atendida
+ATN-200350,2026-10-10,Octubre,Masculino,Sede Norte,Cardiología,52,20,0,No asistió
+ATN-200300,2026-04-13,Abril,Masculino,Centro Especializado Oriente,Ortopedia,37,0,16000,Atendida
+ATN-200112,2026-02-16,Febrero,Femenino,Sede Norte,Cardiología,51,5,18500,Atendida
+ATN-200555,2026-09-13,Septiembre,Masculino,Sede Sur,Medicina General,51,14,4500,Atendida
+ATN-200595,2026-02-17,Febrero,Femenino,Unidad Occidente,Ortopedia,64,16,0,No asistió
+ATN-200224,2026-05-22,Mayo,Femenino,Unidad Occidente,Medicina General,32,13,4500,Atendida
+ATN-200176,2026-08-26,Agosto,Femenino,Sede Norte,Ginecología,41,3,0,No asistió
+ATN-200240,2026-08-11,Agosto,Masculino,Clínica Central,Cardiología,35,0,18500,Atendida
+ATN-200098,2026-10-15,Octubre,Masculino,Sede Norte,Ginecología,60,22,14000,Atendida
+ATN-200568,2026-05-09,Mayo,Femenino,Unidad Occidente,Medicina General,70,18,4500,Atendida
+ATN-200147,2026-05-07,Mayo,Femenino,Centro Especializado Oriente,Ginecología,39,5,14000,Cancelada
+ATN-200082,2026-03-12,Marzo,Masculino,Sede Sur,Medicina General,18,12,4500,Atendida
+ATN-200521,2026-04-15,Abril,Femenino,Sede Norte,Cardiología,55,12,18500,No asistió
+ATN-200495,2026-07-20,Julio,Femenino,Centro Especializado Oriente,Pediatría,44,5,4500,No asistió
+ATN-200357,2026-10-30,Octubre,Masculino,Clínica Central,Medicina General,15,8,0,Atendida
+ATN-200585,2026-08-25,Agosto,Masculino,Clínica Central,Pediatría,20,5,4500,Atendida
+ATN-200177,2026-08-03,Agosto,Masculino,Unidad Occidente,Medicina General,59,1,4500,Atendida
+ATN-200330,2026-10-10,Octubre,Masculino,Clínica Central,Ginecología,54,2,14000,Atendida
+ATN-200318,2026-09-18,Septiembre,Masculino,Sede Norte,Pediatría,57,17,4500,No asistió
+ATN-200450,2026-05-21,Mayo,Femenino,Clínica Central,Medicina General,64,35,4500,Atendida
+ATN-200480,2026-10-24,Octubre,Femenino,Sede Norte,Ortopedia,19,6,16000,Atendida
+ATN-200483,2026-02-27,Febrero,Masculino,Sede Sur,Cardiología,40,4,18500,No asistió
+ATN-200213,2026-07-27,Julio,Femenino,Sede Sur,Pediatría,28,12,,Atendida
+ATN-200331,2026-11-05,Noviembre,Masculino,Clínica Central,Pediatría,25,37,4500,Cancelada
+ATN-200137,2026-05-27,Mayo,No binario,Clínica Central,Medicina General,43,1,4500,Atendida
+ATN-200032,2026-05-16,Mayo,Masculino,Sede Norte,Ortopedia,1,1,0,Atendida
+ATN-200445,2026-06-08,Junio,Masculino,Clínica Central,Medicina General,30,21,,Atendida
+ATN-200161,2026-03-12,Marzo,Masculino,Clínica Central,Medicina General,46,21,0,Atendida
+ATN-200295,2026-10-14,Octubre,Femenino,Sede Sur,Medicina General,52,1,4500,Atendida
+ATN-200482,2026-05-30,Mayo,Masculino,Clínica Central,Medicina General,4,3,,Atendida
+ATN-200009,2026-02-28,Febrero,Femenino,Clínica Central,Cardiología,58,1,18500,Atendida
+ATN-200270,2026-10-07,Octubre,Masculino,Unidad Occidente,Cardiología,42,5,0,Atendida
+ATN-200031,2026-05-23,Mayo,Femenino,Sede Sur,Ginecología,28,63,0,Cancelada
+ATN-200454,2026-09-17,Septiembre,Masculino,Clínica Central,Medicina General,21,29,4500,Atendida
+ATN-200118,2026-03-12,Marzo,Femenino,Unidad Occidente,Pediatría,11,7,4500,No asistió
+ATN-200442,2026-10-27,Octubre,Masculino,Clínica Central,Pediatría,30,8,4500,Atendida
+ATN-200418,2026-06-16,Junio,Femenino,Unidad Occidente,Ortopedia,4,8,16000,No asistió
+ATN-200347,2026-08-08,Agosto,Femenino,Unidad Occidente,Ortopedia,49,9,16000,Atendida
+ATN-200313,2026-02-02,Febrero,Femenino,Sede Sur,Cardiología,20,13,18500,Atendida
+ATN-200371,2026-07-27,Julio,Femenino,Sede Sur,Medicina General,62,1,4500,No asistió
+ATN-200567,2026-09-01,Septiembre,Femenino,Clínica Central,Ginecología,33,6,14000,Atendida
+ATN-200262,2026-10-30,Octubre,Masculino,Centro Especializado Oriente,Cardiología,30,40,18500,Atendida
+ATN-200548,2026-04-13,Abril,Femenino,Clínica Central,Ginecología,84,4,14000,Atendida
+ATN-200098,2026-10-15,Octubre,Masculino,Sede Norte,Ginecología,60,22,14000,Atendida
+ATN-200249,2026-07-10,Julio,Masculino,Sede Sur,Pediatría,65,9,0,Atendida
+ATN-200528,2026-03-24,Marzo,Femenino,Centro Especializado Oriente,Ginecología,31,1,14000,Atendida
+ATN-200148,2026-06-10,Junio,Femenino,Centro Especializado Oriente,Pediatría,57,1,4500,Atendida
+ATN-200283,2026-06-19,Junio,Femenino,Sede Norte,Medicina General,43,4,4500,No asistió
+ATN-200374,2026-01-15,Enero,Femenino,Sede Norte,Ortopedia,46,14,16000,Atendida
+ATN-200305,2026-06-04,Junio,Femenino,Sede Norte,Cardiología,50,11,18500,No asistió
+ATN-200296,2026-06-19,Junio,Masculino,Sede Norte,Medicina General,66,8,0,Atendida
+ATN-200594,2026-08-28,Agosto,No binario,Centro Especializado Oriente,Medicina General,22,6,4500,No asistió
+ATN-200253,2026-01-26,Enero,Femenino,Centro Especializado Oriente,Medicina General,33,5,4500,No asistió
+ATN-200434,2026-02-04,Febrero,Masculino,Clínica Central,Medicina General,63,13,4500,Atendida
+ATN-200212,2026-02-28,Febrero,Femenino,Clínica Central,Ortopedia,69,7,16000,Atendida
+ATN-200221,2026-05-07,Mayo,No binario,Sede Norte,Pediatría,9,15,4500,Cancelada
+ATN-200365,2026-08-05,Agosto,Masculino,Centro Especializado Oriente,Pediatría,26,2,0,Atendida
+ATN-200597,2026-03-20,Marzo,Femenino,Sede Sur,Pediatría,13,9,4500,Atendida
+ATN-200322,2026-09-16,Septiembre,Femenino,Sede Norte,Medicina General,74,6,0,Cancelada
+ATN-200052,2026-10-31,Octubre,Masculino,Unidad Occidente,Medicina General,51,6,0,Atendida
+ATN-200004,2026-02-21,Febrero,Femenino,Unidad Occidente,Medicina General,24,11,4500,Atendida
+ATN-200170,2026-07-11,Julio,Femenino,Sede Norte,Cardiología,34,3,0,No asistió
+ATN-200026,2026-01-27,Enero,Femenino,Clínica Central,Medicina General,45,3,,Atendida
+ATN-200200,2026-08-09,Agosto,Femenino,Sede Norte,Medicina General,36,8,4500,Atendida
+ATN-200542,2026-06-04,Junio,Masculino,Sede Norte,Cardiología,35,1,18500,Atendida
+ATN-200424,2026-06-26,Junio,Femenino,Sede Norte,Dermatología,1,5,15500,Atendida
+ATN-200291,2026-07-11,Julio,Masculino,Clínica Central,Ortopedia,47,6,16000,Atendida
+ATN-200150,2026-07-07,Julio,Femenino,Sede Norte,Cardiología,49,1,18500,Atendida
+ATN-200103,2026-05-20,Mayo,Femenino,Sede Sur,Pediatría,17,2,0,Atendida
+ATN-200124,2026-03-16,Marzo,Femenino,Unidad Occidente,Ortopedia,60,37,0,Atendida
+ATN-200299,2026-03-23,Marzo,Masculino,Clínica Central,Cardiología,32,9,18500,Cancelada
+ATN-200230,2026-11-17,Noviembre,Masculino,Clínica Central,Cardiología,41,6,,Atendida
+ATN-200440,2026-09-23,Septiembre,No binario,Clínica Central,Pediatría,46,2,4500,No asistió
+ATN-200010,2026-04-02,Abril,Femenino,Sede Sur,Ginecología,28,4,14000,Cancelada
+ATN-200241,2026-09-22,Septiembre,Masculino,Clínica Central,Medicina General,31,14,4500,No asistió
+ATN-200248,2026-06-07,Junio,Femenino,Clínica Central,Pediatría,95,11,4500,Cancelada
+ATN-200227,2026-08-08,Agosto,Femenino,Sede Norte,Medicina General,20,7,4500,No asistió
+ATN-200359,2026-09-04,Septiembre,Masculino,Sede Sur,Ortopedia,36,15,16000,No asistió
+ATN-200378,2026-09-04,Septiembre,Femenino,Centro Especializado Oriente,Ginecología,27,2,14000,Atendida
+ATN-200565,2026-06-23,Junio,Femenino,Centro Especializado Oriente,Medicina General,34,9,4500,Atendida
+ATN-200462,2026-06-13,Junio,Masculino,Clínica Central,Medicina General,77,7,4500,Atendida
+ATN-200543,2026-03-25,Marzo,Femenino,Clínica Central,Medicina General,49,20,4500,No asistió
+ATN-200059,2026-10-23,Octubre,Femenino,Clínica Central,Cardiología,83,3,18500,Atendida
+ATN-200011,2026-11-03,Noviembre,Femenino,Centro Especializado Oriente,Ginecología,40,16,14000,Atendida
+ATN-200534,2026-07-10,Julio,Femenino,Sede Norte,Pediatría,29,20,4500,Atendida
+ATN-200242,2026-08-08,Agosto,Femenino,Sede Sur,Cardiología,60,4,18500,Atendida
+ATN-200075,2026-08-29,Agosto,Femenino,Sede Sur,Pediatría,50,1,4500,Atendida
+ATN-200237,2026-02-07,Febrero,Femenino,Clínica Central,Medicina General,69,1,4500,Atendida
+ATN-200394,2026-09-02,Septiembre,Masculino,Unidad Occidente,Cardiología,48,2,18500,Atendida
+ATN-200154,2026-08-02,Agosto,Masculino,Sede Sur,Ortopedia,62,31,16000,No asistió
+ATN-200044,2026-09-07,Septiembre,Femenino,Clínica Central,Medicina General,33,2,4500,Atendida
+ATN-200510,2026-04-01,Abril,Femenino,Sede Norte,Medicina General,43,8,4500,No asistió
+ATN-200275,2026-05-16,Mayo,Femenino,Clínica Central,Ginecología,67,4,14000,Atendida
+ATN-200516,2026-08-29,Agosto,Femenino,Sede Norte,Pediatría,52,1,4500,Atendida
+ATN-200503,2026-07-25,Julio,Masculino,Sede Sur,Medicina General,55,16,4500,No asistió
+ATN-200320,2026-02-24,Febrero,Femenino,Clínica Central,Ortopedia,39,8,16000,Cancelada
+ATN-200431,2026-05-24,Mayo,Femenino,Sede Norte,Medicina General,40,12,4500,Atendida
+ATN-200223,2026-03-28,Marzo,Masculino,Clínica Central,Medicina General,19,18,0,No asistió
+ATN-200123,2026-08-01,Agosto,Femenino,Clínica Central,Dermatología,40,64,15500,Atendida
+ATN-200499,2026-05-03,Mayo,Femenino,Sede Sur,Medicina General,44,7,4500,Atendida
+ATN-200074,2026-03-06,Marzo,Masculino,Unidad Occidente,Ginecología,19,5,14000,Atendida
+ATN-200332,2026-01-21,Enero,Femenino,Clínica Central,Cardiología,40,11,18500,Atendida
+ATN-200246,2026-10-11,Octubre,Femenino,Clínica Central,Ortopedia,40,4,16000,Cancelada
+ATN-200107,2026-11-13,Noviembre,Masculino,Sede Norte,Pediatría,49,1,0,Atendida
+ATN-200376,2026-05-18,Mayo,Masculino,Centro Especializado Oriente,Medicina General,40,2,4500,Atendida
+ATN-200439,2026-10-20,Octubre,Femenino,Unidad Occidente,Ortopedia,60,7,0,No asistió
+ATN-200557,2026-04-02,Abril,Masculino,Clínica Central,Cardiología,41,1,18500,Atendida
+ATN-200496,2026-01-02,Enero,Masculino,Unidad Occidente,Medicina General,1,4,4500,Atendida
+ATN-200356,2026-11-26,Noviembre,Femenino,Clínica Central,Cardiología,52,5,18500,Atendida
+ATN-200008,2026-02-26,Febrero,Femenino,Sede Sur,Cardiología,22,6,18500,Atendida
+ATN-200417,2026-03-21,Marzo,Femenino,Sede Sur,Medicina General,3,15,4500,Atendida
+ATN-200057,2026-04-10,Abril,Femenino,Sede Norte,Ortopedia,70,1,16000,Atendida
+ATN-200097,2026-03-20,Marzo,Femenino,Clínica Central,Medicina General,59,5,0,Atendida
+ATN-200014,2026-02-02,Febrero,Masculino,Clínica Central,Medicina General,65,2,0,No asistió
+ATN-200138,2026-06-13,Junio,Masculino,Sede Sur,Medicina General,38,11,4500,Atendida
+ATN-200128,2026-05-10,Mayo,Femenino,Clínica Central,Medicina General,36,8,4500,Atendida
+ATN-200089,2026-05-01,Mayo,Femenino,Sede Sur,Cardiología,54,34,0,Atendida
+ATN-200309,2026-07-04,Julio,Femenino,Sede Sur,Medicina General,55,13,4500,No asistió
+ATN-200526,2026-09-24,Septiembre,Femenino,Sede Norte,Cardiología,29,11,18500,Atendida
+ATN-200369,2026-11-02,Noviembre,Masculino,Clínica Central,Pediatría,60,0,4500,Cancelada
+ATN-200310,2026-11-15,Noviembre,Masculino,Sede Norte,Pediatría,56,5,4500,Atendida
+ATN-200498,2026-04-08,Abril,Femenino,Clínica Central,Ortopedia,2,5,0,Atendida
+ATN-200414,2026-06-16,Junio,Femenino,Sede Sur,Ginecología,35,7,14000,Atendida
+ATN-200471,2026-06-17,Junio,Masculino,Clínica Central,Ginecología,47,20,0,No asistió
+ATN-200488,2026-08-25,Agosto,Masculino,Sede Sur,Cardiología,47,11,18500,Atendida
+ATN-200175,2026-07-12,Julio,Masculino,Unidad Occidente,Medicina General,37,18,4500,Cancelada
+ATN-200013,2026-10-04,Octubre,Masculino,Sede Sur,Pediatría,61,10,4500,No asistió
+ATN-200119,2026-03-20,Marzo,Masculino,Unidad Occidente,Ortopedia,33,2,16000,Atendida
+ATN-200404,2026-02-24,Febrero,Femenino,Centro Especializado Oriente,Ortopedia,42,5,16000,Atendida
+ATN-200005,2026-05-06,Mayo,Femenino,Centro Especializado Oriente,Cardiología,63,7,18500,No asistió
+ATN-200018,2026-10-04,Octubre,Masculino,Centro Especializado Oriente,Ginecología,52,2,14000,Atendida
+ATN-200592,2026-05-24,Mayo,Masculino,Clínica Central,Ginecología,17,3,14000,No asistió
+ATN-200108,2026-06-23,Junio,Masculino,Clínica Central,Cardiología,29,13,18500,Cancelada
+ATN-200265,2026-06-22,Junio,Femenino,Clínica Central,Dermatología,56,14,0,Atendida
+ATN-200080,2026-02-24,Febrero,Masculino,Sede Sur,Dermatología,26,10,15500,Atendida
+ATN-200189,2026-01-04,Enero,Masculino,Clínica Central,Ortopedia,34,0,16000,Atendida
+ATN-200216,2026-11-11,Noviembre,Masculino,Sede Norte,Medicina General,55,1,4500,Atendida
+ATN-200191,2026-04-02,Abril,Femenino,Clínica Central,Medicina General,18,7,4500,Atendida
+ATN-200587,2026-09-11,Septiembre,Femenino,Clínica Central,Medicina General,21,16,0,Atendida
+ATN-200271,2026-02-23,Febrero,Femenino,Sede Norte,Ortopedia,27,7,16000,Atendida
+ATN-200460,2026-09-22,Septiembre,Femenino,Sede Sur,Pediatría,36,0,4500,Atendida
+ATN-200465,2026-10-01,Octubre,Masculino,Unidad Occidente,Cardiología,21,1,0,Atendida
+ATN-200321,2026-04-08,Abril,Femenino,Sede Norte,Dermatología,32,16,15500,No asistió
+ATN-200304,2026-01-25,Enero,Masculino,Clínica Central,Ortopedia,25,7,16000,Atendida
+ATN-200426,2026-06-25,Junio,Femenino,Sede Norte,Medicina General,47,2,4500,Atendida
+ATN-200580,2026-11-26,Noviembre,Femenino,Unidad Occidente,Ginecología,61,5,14000,No asistió
+ATN-200563,2026-06-09,Junio,Masculino,Clínica Central,Medicina General,55,45,4500,Atendida
+ATN-200402,2026-06-16,Junio,Masculino,Sede Sur,Pediatría,43,8,0,Atendida
+ATN-200186,2026-07-31,Julio,Masculino,Unidad Occidente,Medicina General,17,11,4500,Atendida
+ATN-200183,2026-10-28,Octubre,Femenino,Sede Norte,Ginecología,47,4,14000,Atendida
+ATN-200473,2026-10-26,Octubre,No binario,Sede Norte,Medicina General,78,3,0,Atendida
+ATN-200116,2026-07-20,Julio,Masculino,Clínica Central,Cardiología,30,1,18500,Cancelada
+ATN-200016,2026-08-09,Agosto,Femenino,Unidad Occidente,Medicina General,25,1,0,Atendida
+ATN-200515,2026-05-07,Mayo,Femenino,Clínica Central,Dermatología,45,26,15500,No asistió
+ATN-200083,2026-03-09,Marzo,Masculino,Sede Norte,Pediatría,50,3,4500,Cancelada
+ATN-200260,2026-09-29,Septiembre,Masculino,Clínica Central,Medicina General,41,7,4500,No asistió
+ATN-200363,2026-10-22,Octubre,Femenino,Sede Norte,Medicina General,60,18,4500,No asistió
+ATN-200259,2026-10-17,Octubre,Femenino,Clínica Central,Medicina General,40,2,0,Atendida
+ATN-200475,2026-03-13,Marzo,Femenino,Centro Especializado Oriente,Ginecología,27,2,0,Atendida
+ATN-200096,2026-10-10,Octubre,Femenino,Sede Norte,Medicina General,30,5,4500,Atendida
+ATN-200422,2026-05-15,Mayo,Femenino,Unidad Occidente,Medicina General,57,6,4500,Atendida
+ATN-200435,2026-05-21,Mayo,Femenino,Clínica Central,Medicina General,20,38,4500,No asistió
+ATN-200522,2026-04-26,Abril,Masculino,Sede Norte,Pediatría,58,5,4500,No asistió
+ATN-200110,2026-10-24,Octubre,Masculino,Sede Sur,Cardiología,14,9,18500,Atendida
+ATN-200588,2026-01-15,Enero,Femenino,Sede Sur,Ginecología,21,39,14000,No asistió
+ATN-200046,2026-06-22,Junio,Femenino,Unidad Occidente,Ginecología,41,0,14000,Cancelada
+ATN-200078,2026-03-29,Marzo,Masculino,Sede Norte,Ortopedia,16,2,16000,Atendida
+ATN-200564,2026-05-17,Mayo,Femenino,Clínica Central,Medicina General,26,1,0,Atendida
+ATN-200048,2026-08-27,Agosto,Masculino,Clínica Central,Cardiología,41,15,0,Atendida
+ATN-200302,2026-03-10,Marzo,Masculino,Sede Norte,Medicina General,81,5,0,No asistió
+ATN-200437,2026-04-09,Abril,Femenino,Centro Especializado Oriente,Dermatología,41,27,0,No asistió
+ATN-200535,2026-08-06,Agosto,Femenino,Unidad Occidente,Cardiología,36,1,18500,Cancelada
+ATN-200254,2026-03-13,Marzo,Femenino,Unidad Occidente,Medicina General,47,10,4500,Atendida
+ATN-200574,2026-03-13,Marzo,Masculino,Sede Norte,Medicina General,28,13,0,Atendida
+ATN-200130,2026-05-31,Mayo,Masculino,Unidad Occidente,Medicina General,34,15,4500,Atendida
+ATN-200152,2026-09-14,Septiembre,Femenino,Sede Sur,Ortopedia,30,20,16000,Cancelada
+ATN-200307,2026-04-17,Abril,Femenino,Clínica Central,Medicina General,64,1,4500,Atendida
+ATN-200489,2026-01-07,Enero,Femenino,Sede Sur,Pediatría,57,12,4500,Atendida
+ATN-200081,2026-05-27,Mayo,Femenino,Unidad Occidente,Medicina General,91,2,4500,Atendida
+ATN-200447,2026-11-18,Noviembre,Masculino,Clínica Central,Medicina General,23,62,4500,Atendida
+ATN-200479,2026-05-24,Mayo,Femenino,Unidad Occidente,Medicina General,42,6,0,Cancelada
+ATN-200297,2026-07-15,Julio,Femenino,Unidad Occidente,Medicina General,50,44,4500,Cancelada
+ATN-200085,2026-07-07,Julio,Femenino,Clínica Central,Medicina General,79,4,4500,Atendida
+ATN-200537,2026-10-11,Octubre,Masculino,Sede Norte,Cardiología,53,6,18500,Atendida
+ATN-200539,2026-07-05,Julio,Masculino,Unidad Occidente,Cardiología,42,6,18500,Atendida
+ATN-200507,2026-06-04,Junio,Femenino,Clínica Central,Medicina General,65,7,4500,Atendida
+ATN-200158,2026-05-16,Mayo,Femenino,Clínica Central,Cardiología,49,3,18500,Atendida
+ATN-200229,2026-11-29,Noviembre,Masculino,Unidad Occidente,Medicina General,36,4,4500,Atendida
+ATN-200474,2026-07-03,Julio,Femenino,Clínica Central,Pediatría,19,11,0,Atendida
+ATN-200349,2026-11-17,Noviembre,Femenino,Clínica Central,Pediatría,64,0,4500,Atendida
+ATN-200525,2026-10-05,Octubre,Femenino,Sede Norte,Ortopedia,20,0,16000,Atendida
+ATN-200041,2026-09-24,Septiembre,Femenino,Sede Norte,Ortopedia,29,2,0,No asistió
+ATN-200095,2026-03-17,Marzo,Femenino,Sede Sur,Cardiología,25,4,18500,Atendida
+ATN-200436,2026-04-29,Abril,Femenino,Sede Sur,Pediatría,15,11,4500,No asistió
+ATN-200444,2026-03-23,Marzo,Femenino,Unidad Occidente,Ginecología,15,1,14000,Atendida
+ATN-200190,2026-09-07,Septiembre,Femenino,Sede Norte,Medicina General,37,3,4500,Atendida
+ATN-200377,2026-07-02,Julio,Femenino,Centro Especializado Oriente,Cardiología,27,10,18500,No asistió
+ATN-200432,2026-08-02,Agosto,Femenino,Centro Especializado Oriente,Ginecología,30,2,14000,Atendida
+ATN-200092,2026-03-31,Marzo,Masculino,Clínica Central,Pediatría,47,0,4500,Atendida
+ATN-200433,2026-06-08,Junio,Masculino,Centro Especializado Oriente,Pediatría,62,22,4500,No asistió
+ATN-200576,2026-08-14,Agosto,Masculino,Clínica Central,Cardiología,38,7,18500,Atendida
+ATN-200274,2026-05-31,Mayo,Masculino,Sede Norte,Medicina General,48,34,4500,Atendida
+ATN-200487,2026-11-23,Noviembre,Masculino,Sede Sur,Cardiología,47,3,18500,No asistió
+ATN-200397,2026-06-14,Junio,Femenino,Sede Norte,Medicina General,45,1,4500,Atendida
+ATN-200456,2026-09-24,Septiembre,Masculino,Sede Norte,Cardiología,48,14,18500,Atendida
+ATN-200501,2026-02-06,Febrero,Femenino,Sede Sur,Pediatría,22,23,0,No asistió
+ATN-200204,2026-11-01,Noviembre,Femenino,Centro Especializado Oriente,Medicina General,22,31,4500,No asistió
+ATN-200524,2026-04-02,Abril,Masculino,Clínica Central,Medicina General,34,19,4500,No asistió
