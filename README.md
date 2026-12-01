@@ -13,7 +13,7 @@ Desarrollado y mantenido con las capacidades de IA de [OpenCode AI](https://open
 ![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-blue?style=flat-square)
 ![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero-brightgreen?style=flat-square)
 
-[![**Demo en Vivo**](https://img.shields.io/badge/🚀_Demo_en_Vivo-Atenciones de salud 2026-black?style=for-the-badge&logo=vercel)]([(https://salud2026.vercel.app/)])
+[![Demo en Vivo](https://img.shields.io/badge/🚀_Demo_en_Vivo-Atenciones de salud 2026-black?style=for-the-badge&logo=vercel)]([(https://salud2026.vercel.app/)])
 
 ---
 
