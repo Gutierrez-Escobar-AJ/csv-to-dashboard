@@ -2,8 +2,6 @@
 
 # CSV to Dashboard Pipeline
 
-**Demo en vivo:** [Atenciones de salud 2026 (Vercel)](https://salud2026.vercel.app/)
-
 **Un framework de auto-servicio para BI autónomo**
 
 Automatiza el perfilado, análisis y visualización de datos desde archivos CSV generando dashboards en HTML autocontenido, offline y con cero dependencias externas.
@@ -14,6 +12,8 @@ Desarrollado y mantenido con las capacidades de IA de [OpenCode AI](https://open
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)
 ![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-blue?style=flat-square)
 ![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero-brightgreen?style=flat-square)
+
+**Demo en vivo:** [Atenciones de salud 2026 (Vercel)](https://salud2026.vercel.app/)
 
 ---
 
