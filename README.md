@@ -4,6 +4,8 @@
 
 **Demo en vivo:** [Atenciones de salud 2026 (Vercel)](https://salud2026.vercel.app/)
 
+**Demo en vivo:** <a href="https://salud2026.vercel.app/" target="_blank" rel="noopener noreferrer">Atenciones de salud 2026 (Vercel)</a>
+
 **Un framework de auto-servicio para BI autónomo**
 
 Automatiza el perfilado, análisis y visualización de datos desde archivos CSV generando dashboards en HTML autocontenido, offline y con cero dependencias externas.
