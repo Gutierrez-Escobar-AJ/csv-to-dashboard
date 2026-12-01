@@ -1,4 +1,4 @@
-![CSV to Dashboard Logo](assets/logo.jep)
+![CSV to Dashboard Logo](assets/logo.jpeg)
 
 # CSV to Dashboard Pipeline
 
