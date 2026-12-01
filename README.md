@@ -13,7 +13,7 @@ Desarrollado y mantenido con las capacidades de IA de [OpenCode AI](https://open
 ![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-blue?style=flat-square)
 ![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero-brightgreen?style=flat-square)
 
-**Demo en vivo:** [Atenciones de salud 2026 (Vercel)](https://salud2026.vercel.app/)
+**Demo en vivo:** [Atenciones de salud 2026](https://salud2026.vercel.app/)
 
 ---
 
